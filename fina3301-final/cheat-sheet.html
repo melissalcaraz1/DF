@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FINA3301 Formula Sheet</title>
-<meta name="claude:search" content="Hoja de fórmulas compacta de dos páginas para el examen final de Corporate Finance (FINA3301): TVM, NPV/IRR, flujos de proyecto, break-even, riesgo y carteras, CAPM, WACC, Modigliani-Miller, valoración y dividendos. Recuadros densos en columnas, pensada para imprimir o copiar a mano.">
+<meta name="claude:search" content="Compact two-page formula sheet for the Corporate Finance (FINA3301) final exam: TVM, NPV/IRR, project cash flows, break-even, risk and portfolios, CAPM, WACC, Modigliani-Miller, valuation and dividends. Dense boxes in columns, meant to print or copy by hand.">
 <style>
-/* VOICE work: chuleta densa y ordenada
-   IDEA la tarjeta de fórmulas plastificada que llevas al examen
-   PICTURE la propia rejilla de recuadros numerados por tema
-   COLOUR blanco, negro, ladrillo #c8371e para los encabezados
-   TYPE sans del sistema, tamaño pequeño pero legible
-   LAYOUT 3 columnas en pantalla ancha y en papel; 1 columna en el móvil */
+/* VOICE work: a dense, orderly crib sheet
+   IDEA the laminated formula card you bring to the exam
+   PICTURE the grid of boxes itself, numbered by topic
+   COLOUR white, black, brick #c8371e for headings
+   TYPE system sans, small but readable
+   LAYOUT 3 columns on wide screens and on paper; 1 column on phones */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#111,#ece8e2);--rule:light-dark(#d8d2c9,#3a3530);--brick:light-dark(#c8371e,#ff7a5c);--tint:light-dark(#f6efe9,#2b2420)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -35,113 +35,113 @@ li{margin:1px 0}
 </head>
 <body>
 <div class="page">
-<h1>FINA3301 Final: hoja de fórmulas</h1>
-<p class="sub">t = 21% salvo que digan otra cosa · Siempre: fórmula → números → decisión ("NPV &gt; 0 → aceptar")</p>
+<h1>FINA3301 Final: formula sheet</h1>
+<p class="sub">t = 21% unless stated otherwise · Always: formula → numbers → decision ("NPV &gt; 0 → accept")</p>
 <div class="grid">
 
-<div class="box"><h2>1 · Estados financieros y CF</h2>
-<p>EBIT = Ventas − COGS − Dep · NI = (EBIT − Int)(1 − t)</p>
-<p><b>OCF</b> = EBIT + Dep − Impuestos</p>
+<div class="box"><h2>1 · Financial statements and CF</h2>
+<p>EBIT = Sales − COGS − Dep · NI = (EBIT − Int)(1 − t)</p>
+<p><b>OCF</b> = EBIT + Dep − Taxes</p>
 <p><b>CF(A)</b> = OCF − CapEx − ΔNWC = CF(B) + CF(S)</p>
-<p>CapEx = FA neto<sub>fin</sub> − FA neto<sub>ini</sub> + Dep</p>
-<p>CF(B) = Int − nueva deuda neta · CF(S) = Div − nuevo equity neto</p>
-<p>NWC = CA − CL · usa la tasa <b>marginal</b></p></div>
+<p>CapEx = Net FA<sub>end</sub> − Net FA<sub>beg</sub> + Dep</p>
+<p>CF(B) = Int − net new debt · CF(S) = Div − net new equity</p>
+<p>NWC = CA − CL · use the <b>marginal</b> tax rate</p></div>
 
 <div class="box"><h2>2 · Ratios</h2>
 <p>Current = CA/CL · Quick = (CA − Inv)/CL</p>
 <p>Debt ratio = (TA − TE)/TA · D/E = TD/TE · EM = TA/TE</p>
 <p>TIE = EBIT/Int · Cash cov. = (EBIT + D&amp;A)/Int</p>
-<p>Inv. turn = COGS/Inv · Rec. turn = Ventas/AR · días = 365/turn</p>
-<p>Asset turn = Ventas/TA · PM = NI/Ventas · ROA = NI/TA · ROE = NI/TE</p>
+<p>Inv. turn = COGS/Inv · Rec. turn = Sales/AR · days = 365/turn</p>
+<p>Asset turn = Sales/TA · PM = NI/Sales · ROA = NI/TA · ROE = NI/TE</p>
 <p><b>DuPont:</b> ROE = PM × Asset turn × EM</p></div>
 
-<div class="box"><h2>3 · EFN y crecimiento</h2>
+<div class="box"><h2>3 · EFN and growth</h2>
 <p><b>EFN</b> = <span class="f"><span>A</span><span>S</span></span>ΔS − <span class="f"><span>AP</span><span>S</span></span>ΔS − PM × S<sub>1</sub> × (1 − payout)</p>
 <p>b = 1 − payout · Internal g = <span class="f"><span>ROA·b</span><span>1 − ROA·b</span></span> · Sustainable g = <span class="f"><span>ROE·b</span><span>1 − ROE·b</span></span></p>
-<p>Deuda y capital social NO son espontáneos</p></div>
+<p>Debt and common stock are NOT spontaneous</p></div>
 
 <div class="box"><h2>4 · TVM</h2>
 <p>FV = PV(1 + r)<sup>t</sup> · PV = FV/(1 + r)<sup>t</sup></p>
-<p>Perpetuidad C/r · creciente <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span></p>
-<p>Anualidad <span class="f"><span>C</span><span>r</span></span>[1 − <span class="f"><span>1</span><span>(1 + r)<sup>T</sup></span></span>] = C × PVIFA</p>
-<p>Anual. creciente <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span>[1 − (<span class="f"><span>1 + g</span><span>1 + r</span></span>)<sup>T</sup>]</p>
-<p>EAR = (1 + APR/m)<sup>m</sup> − 1 · continua: PV·e<sup>rT</sup></p></div>
+<p>Perpetuity C/r · growing <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span></p>
+<p>Annuity <span class="f"><span>C</span><span>r</span></span>[1 − <span class="f"><span>1</span><span>(1 + r)<sup>T</sup></span></span>] = C × PVIFA</p>
+<p>Growing annuity <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span>[1 − (<span class="f"><span>1 + g</span><span>1 + r</span></span>)<sup>T</sup>]</p>
+<p>EAR = (1 + APR/m)<sup>m</sup> − 1 · continuous: PV·e<sup>rT</sup></p></div>
 
-<div class="box"><h2>5 · Reglas de inversión</h2>
-<ul><li><b>NPV &gt; 0</b>; excluyentes: el mayor NPV (siempre la regla correcta)</li>
-<li><b>IRR &gt; r</b> (convencional); financiación: IRR &lt; r</li>
+<div class="box"><h2>5 · Investment rules</h2>
+<ul><li><b>NPV &gt; 0</b>; mutually exclusive: highest NPV (always the correct rule)</li>
+<li><b>IRR &gt; r</b> (conventional); financing type: IRR &lt; r</li>
 <li>Crossover = IRR(A − B)</li>
-<li>Payback = años + falta/CF siguiente (ignora el TVM y los flujos posteriores)</li>
-<li>PI = PV(CF futuros)/inversión &gt; 1</li></ul></div>
+<li>Payback = years + remaining/next CF (ignores TVM and later cash flows)</li>
+<li>PI = PV(future CFs)/investment &gt; 1</li></ul></div>
 
-<div class="box"><h2>6 · Flujos de proyecto</h2>
-<p>CF = OCF − CapEx − ΔNWC (NWC se recupera al final)</p>
-<p><b>OCF</b> = (S − C)(1 − t) + Dep·t = NI + Dep (sin int.)</p>
-<p>Salvage después de impuestos = SV − t(SV − BV)</p>
-<p>Sunk: NO · Oportunidad / erosión / sinergia: SÍ · Intereses: NO</p>
-<p><b>EAC</b> = NPV / PVIFA<sub>r,T</sub> → el menor coste anual</p></div>
+<div class="box"><h2>6 · Project cash flows</h2>
+<p>CF = OCF − CapEx − ΔNWC (NWC recovered at the end)</p>
+<p><b>OCF</b> = (S − C)(1 − t) + Dep·t = NI + Dep (no interest)</p>
+<p>After-tax salvage = SV − t(SV − BV)</p>
+<p>Sunk: NO · Opportunity / erosion / synergy: YES · Interest: NO</p>
+<p><b>EAC</b> = NPV / PVIFA<sub>r,T</sub> → lowest annual cost</p></div>
 
-<div class="box"><h2>7 · Break-even y opciones</h2>
+<div class="box"><h2>7 · Break-even and options</h2>
 <p>Accounting Q = (FC + Dep)/(P − v) · Cash Q = FC/(P − v)</p>
 <p>Financial: OCF = EAC → Q = [FC + (EAC − Dep·t)/(1 − t)]/(P − v)</p>
-<p>Sensibilidad: una variable · Escenarios: varias a la vez</p>
-<p>Valor = NPV sin opciones + opciones (expandir, abandonar, esperar)</p>
-<p>Árbol: de derecha a izquierda; decisión = máx.; azar = E[·]; luego descontar</p></div>
+<p>Sensitivity: one variable · Scenarios: several at once</p>
+<p>Value = NPV without options + options (expand, abandon, wait)</p>
+<p>Tree: right to left; decision = max; chance = E[·]; then discount</p></div>
 
-<div class="box"><h2>8 · Retornos y carteras</h2>
+<div class="box"><h2>8 · Returns and portfolios</h2>
 <p>R = [D<sub>1</sub> + P<sub>1</sub> − P<sub>0</sub>]/P<sub>0</sub> · HPR = Π(1 + R<sub>i</sub>) − 1</p>
-<p>Geom. = [Π(1 + R<sub>i</sub>)]<sup>1/T</sup> − 1 ≤ aritmética</p>
+<p>Geom. = [Π(1 + R<sub>i</sub>)]<sup>1/T</sup> − 1 ≤ arithmetic</p>
 <p>E(R) = Σp·R · σ² = Σp(R − E)² · Cov = Σp(R<sub>A</sub> − E<sub>A</sub>)(R<sub>B</sub> − E<sub>B</sub>)</p>
 <p>ρ = Cov/(σ<sub>A</sub>σ<sub>B</sub>) · E(R<sub>P</sub>) = ΣX<sub>i</sub>E(R<sub>i</sub>)</p>
 <p>σ<sub>P</sub>² = X<sub>A</sub>²σ<sub>A</sub>² + X<sub>B</sub>²σ<sub>B</sub>² + 2X<sub>A</sub>X<sub>B</sub>Cov</p>
-<p>Riesgo total = sistemático (β) + diversificable</p></div>
+<p>Total risk = systematic (β) + diversifiable</p></div>
 
-<div class="box"><h2>9 · CAPM y beta</h2>
+<div class="box"><h2>9 · CAPM and beta</h2>
 <p class="k">E(R) = R<sub>F</sub> + β(R<sub>M</sub> − R<sub>F</sub>)</p>
 <p>β = Cov(R<sub>i</sub>, R<sub>M</sub>)/Var(R<sub>M</sub>) = ρσ<sub>i</sub>/σ<sub>M</sub> · β<sub>P</sub> = ΣX<sub>i</sub>β<sub>i</sub></p>
-<p>Aceptar si IRR &gt; R de la SML para su beta</p>
-<p>β sube con: ciclicidad, operating leverage, financial leverage</p></div>
+<p>Accept if IRR &gt; SML return for its beta</p>
+<p>β rises with: cyclicality, operating leverage, financial leverage</p></div>
 
-<div class="box"><h2>10 · Coste de capital y WACC</h2>
+<div class="box"><h2>10 · Cost of capital and WACC</h2>
 <p>CAPM: R<sub>S</sub> = R<sub>F</sub> + β·MRP · DDM: R<sub>S</sub> = D<sub>1</sub>/P<sub>0</sub> + g</p>
-<p>R<sub>B</sub> = <b>YTM</b>; después de impuestos R<sub>B</sub>(1 − t) · Pref: R<sub>P</sub> = D/P</p>
-<p class="k">WACC = <span class="f"><span>S</span><span>V</span></span>R<sub>S</sub> + <span class="f"><span>B</span><span>V</span></span>R<sub>B</sub>(1 − t) (pesos a mercado)</p>
-<p>Proyecto con otro riesgo: usa su propia beta</p>
-<p>Nike: E = 42,09 × 273,3M; R<sub>F</sub> 20 años 5,74%; MRP 5,9%; β 0,69 → R<sub>S</sub> 9,8%; YTM 7,17%; t 38% → <b>WACC 9,3%</b></p></div>
+<p>R<sub>B</sub> = <b>YTM</b>; after tax R<sub>B</sub>(1 − t) · Preferred: R<sub>P</sub> = D/P</p>
+<p class="k">WACC = <span class="f"><span>S</span><span>V</span></span>R<sub>S</sub> + <span class="f"><span>B</span><span>V</span></span>R<sub>B</sub>(1 − t) (market weights)</p>
+<p>Project with different risk: use its own beta</p>
+<p>Nike: E = $42.09 × 273.3M; 20-yr R<sub>F</sub> 5.74%; MRP 5.9%; β 0.69 → R<sub>S</sub> 9.8%; YTM 7.17%; t 38% → <b>WACC 9.3%</b></p></div>
 
 <div class="box"><h2>11 · Modigliani-Miller</h2>
-<p><b>Sin impuestos:</b> V<sub>L</sub> = V<sub>U</sub>; R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(R<sub>0</sub> − R<sub>B</sub>); WACC = R<sub>0</sub></p>
-<p><b>Con impuestos:</b> V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B; R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(1 − T<sub>C</sub>)(R<sub>0</sub> − R<sub>B</sub>)</p>
-<p>V<sub>U</sub> = EBIT(1 − t)/R<sub>0</sub> · PV del tax shield = T<sub>C</sub>B</p>
-<p>β<sub>E</sub> = β<sub>A</sub>(1 + B/S) · con impuestos: β<sub>E</sub> = β<sub>A</sub>[1 + (1 − t)B/S]</p>
-<p>EPS de indiferencia: EBIT/N<sub>1</sub> = (EBIT − Int)/N<sub>2</sub></p></div>
+<p><b>No taxes:</b> V<sub>L</sub> = V<sub>U</sub>; R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(R<sub>0</sub> − R<sub>B</sub>); WACC = R<sub>0</sub></p>
+<p><b>With taxes:</b> V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B; R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(1 − T<sub>C</sub>)(R<sub>0</sub> − R<sub>B</sub>)</p>
+<p>V<sub>U</sub> = EBIT(1 − t)/R<sub>0</sub> · PV of tax shield = T<sub>C</sub>B</p>
+<p>β<sub>E</sub> = β<sub>A</sub>(1 + B/S) · with taxes: β<sub>E</sub> = β<sub>A</sub>[1 + (1 − t)B/S]</p>
+<p>EPS break-even: EBIT/N<sub>1</sub> = (EBIT − Int)/N<sub>2</sub></p></div>
 
-<div class="box"><h2>12 · Distress y teorías</h2>
-<p>V = V<sub>U</sub> + T<sub>C</sub>B − PV(distress) → B* óptimo (trade-off)</p>
-<p>Directos (legales) · Indirectos (ventas) · Agency: 1) riesgo excesivo 2) underinvestment 3) milking</p>
-<p>Covenants (negativos y positivos), consolidar deuda</p>
-<p>Signaling: deuda = confianza · FCF: la deuda disciplina · Pecking order: interna → deuda → equity; los rentables usan menos deuda</p>
-<p><b>Recompra con deuda:</b> P<sub>nuevo</sub> = (E<sub>0</sub> + tB)/N<sub>0</sub>; N<sub>recompra</sub> = B/P<sub>nuevo</sub></p></div>
+<div class="box"><h2>12 · Distress and theories</h2>
+<p>V = V<sub>U</sub> + T<sub>C</sub>B − PV(distress) → optimal B* (trade-off)</p>
+<p>Direct (legal) · Indirect (lost sales) · Agency: 1) excess risk 2) underinvestment 3) milking</p>
+<p>Covenants (negative and positive), debt consolidation</p>
+<p>Signaling: debt = confidence · FCF: debt disciplines · Pecking order: internal → debt → equity; profitable firms use less debt</p>
+<p><b>Debt-financed repurchase:</b> P<sub>new</sub> = (E<sub>0</sub> + tB)/N<sub>0</sub>; N<sub>repurchased</sub> = B/P<sub>new</sub></p></div>
 
-<div class="box"><h2>13 · Valoración</h2>
-<p>P/E = P/EPS · EV = E + D − Caja · EV/EBITDA (EBITDA = EBIT + D&amp;A)</p>
+<div class="box"><h2>13 · Valuation</h2>
+<p>P/E = P/EPS · EV = E + D − Cash · EV/EBITDA (EBITDA = EBIT + D&amp;A)</p>
 <p>CFA = EBIT(1 − t) + Dep − ΔNWC − CapEx</p>
-<p>TV<sub>t</sub> = CFA<sub>t</sub>(1 + g)/(WACC − g) o múltiplo × EBITDA<sub>t</sub></p>
-<p>PV = Σ CFA/(1 + WACC)<sup>t</sup> + TV/(1 + WACC)<sup>T</sup> → − deuda del objetivo → ÷ acciones</p>
-<p>Happy Times: WACC 9,14% → 52,71 (g) / 48,26 (9× EBITDA)</p></div>
+<p>TV<sub>t</sub> = CFA<sub>t</sub>(1 + g)/(WACC − g) or multiple × EBITDA<sub>t</sub></p>
+<p>PV = Σ CFA/(1 + WACC)<sup>t</sup> + TV/(1 + WACC)<sup>T</sup> → − target's debt → ÷ shares</p>
+<p>Happy Times: WACC 9.14% → $52.71 (g) / $48.26 (9× EBITDA)</p></div>
 
-<div class="box"><h2>14 · Dividendos y recompras</h2>
-<p>Declaración → <b>ex-div</b> (el precio cae ≈ D) → record → pago</p>
-<p>Irrelevancia (sin impuestos, costes ni incertidumbre): homemade dividends</p>
-<p>Dividendo: P<sub>ex</sub> = P − D · Recompra: el precio no cambia, menos acciones</p>
-<p>Recompras: flexibilidad, opciones, dilución, infravaloración, impuestos</p>
-<p>A favor de dividendos altos: renta, disciplina, agency, señal · smoothing</p>
-<p>Split a-for-b: P × b/a · stock div. x%: P/(1 + x)</p></div>
+<div class="box"><h2>14 · Dividends and repurchases</h2>
+<p>Declaration → <b>ex-div</b> (price falls ≈ D) → record → payment</p>
+<p>Irrelevance (no taxes, costs or uncertainty): homemade dividends</p>
+<p>Dividend: P<sub>ex</sub> = P − D · Repurchase: price unchanged, fewer shares</p>
+<p>Repurchases: flexibility, options, dilution, undervaluation, taxes</p>
+<p>For high dividends: income, discipline, agency, signal · smoothing</p>
+<p>a-for-b split: P × b/a · x% stock div.: P/(1 + x)</p></div>
 
 <div class="box"><h2>Excel</h2>
 <p>=NPV(r, CF1:CFn) + CF0 · =IRR(CF0:CFn)</p>
 <p>=PV(r, n, −C) · =PMT(r, n, −PV) · =FV · =RATE · =NPER</p>
-<p>=YIELD(liq, venc, cupón, precio, 100, 2)</p></div>
+<p>=YIELD(settle, maturity, coupon, price, 100, 2)</p></div>
 
 </div>
 </div>
