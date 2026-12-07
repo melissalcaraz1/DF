@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINA3301 Final Study Guide</title>
+<meta name="claude:search" content="Guía de estudio completa para el examen final acumulativo de Corporate Finance (FINA3301). Recorre los 15 temas del curso con fórmulas, ejemplos de clase resueltos, trampas típicas y preguntas conceptuales, y termina con problemas de práctica con soluciones. Parece un cuaderno de repaso impreso con tablas y recuadros de fórmulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: un cuaderno de repaso serio y escaneable
+   IDEA la libreta de un analista: tabla de temas, recuadros de fórmulas, ejemplos resueltos
+   PICTURE la cadena de valor del curso (flujos → tasa → valor → financiación → reparto) con el peso de cada parte
+   COLOUR piedra #e7e4df, negro, ladrillo #c8371e, paneles blancos; noche #171513
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT título y resumen arriba, mapa del curso a todo el ancho, temas en una columna legible */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#555049,#a9a299);--rule:light-dark(#cfc9c0,#3a3530);--brick:light-dark(#c8371e,#ff7a5c);--tint:light-dark(#f6efe9,#2b2420)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--brick)}
+.lead{font-size:19px;max-width:70ch}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--ink);position:relative}
+.nav a{flex:none;color:var(--bg);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:4px}
+.nav a:hover,.nav a:focus-visible{background:var(--brick);color:#fff;outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0 0}
+.facts div{background:var(--panel);padding:12px 14px}
+.facts b{display:block;font-size:22px;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:26px}
+.map div{background:var(--panel);border-top:6px solid var(--ink);padding:12px;font-size:14px}
+.map div.hot{border-top-color:var(--brick)}
+.map b{display:block;font-size:16px;margin-bottom:4px}
+.map i{font-style:normal;color:var(--mute);display:block;margin-top:6px}
+.arrow{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:720px){.map{grid-template-columns:minmax(0,1fr)}}
+section.topic{background:var(--panel);border:1px solid var(--rule);padding:clamp(18px,3vw,32px);margin:0 0 18px}
+.tag{font-size:13px;color:var(--mute);margin:0 0 14px}
+.eq{background:var(--tint);border-left:4px solid var(--brick);padding:10px 14px;margin:10px 0;font-size:17px;overflow-x:auto}
+.eq p{margin:4px 0}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em}
+.f>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.f>span:last-child{padding:0 3px}
+.ex{border:1px solid var(--rule);padding:12px 14px;margin:12px 0}
+.ex>b:first-child{color:var(--brick)}
+.trap{background:light-dark(#fff4d6,#33290f);padding:10px 14px;margin:12px 0;border-radius:2px}
+.trap::before{content:"Trampa: ";font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--tint)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--rule);padding:10px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:8px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+.qa dt{font-weight:700;margin-top:10px}
+.qa dd{margin:2px 0 0 0;color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+.warn{border:2px solid var(--brick);padding:14px 16px;background:var(--panel);margin:18px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.plan div{background:var(--panel);border:1px solid var(--rule);padding:12px 14px}
+.plan b{display:block;color:var(--brick)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;display:flex;justify-content:space-between;gap:12px;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute)}}
+@media print{.nav{display:none}body{background:#fff;color:#000;font-size:11pt}section.topic{break-inside:auto;border:0;padding:0}details{border:0}details>summary{list-style:none}.band{padding:12px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>FINA3301 Corporate Finance: guía completa para el final</h1>
+<p class="lead">El final es <b>acumulativo</b> y vale el <b>35%</b> de la nota. Aquí está <b>todo</b> lo que entra, sacado de las 20 clases, los Excel, el midterm y la práctica del profesor Nawar, explicado desde cero. Cada tema trae: la idea en una frase, las fórmulas, el ejemplo de clase resuelto con números, las trampas típicas y las preguntas de teoría que suele hacer.</p>
+<div class="facts">
+<div><b>Acumulativo</b><span>clases 1 a 20, más lo que dé el 8 y el 10 de dic.</span></div>
+<div><b>Apuntes físicos</b><span>open physical notes + calculadora científica</span></div>
+<div><b>~6 problemas</b><span>el midterm tuvo 6 problemas largos de 16 a 20 pts</span></div>
+<div><b>Excel</b><span>en el midterm se permitió solo para algunos problemas: confírmalo para el final</span></div>
+</div>
+<div class="map" aria-label="Mapa del curso">
+<div><b>1 · Flujos de caja</b>Estados financieros, ratios, EFN, TVM, NPV/IRR, flujos de proyecto, árboles de decisión<i>Clases 1 a 8 · midterm</i></div>
+<div><b>2 · Riesgo y rentabilidad</b>Retornos, varianza, covarianza, carteras, CAPM, beta<i>Clases 9 a 13 · parte midterm</i></div>
+<div class="hot"><b>3 · Coste de capital</b>Cost of equity (CAPM y DDM), cost of debt, WACC, caso Nike<i>Clases 13 y 15 · nuevo</i></div>
+<div class="hot"><b>4 · Estructura de capital</b>M&amp;M I y II, impuestos, beta apalancada, distress, caso Chipotle<i>Clases 14, 16 a 18 · nuevo</i></div>
+<div class="hot"><b>5 · Valoración y reparto</b>Múltiplos, FCF + terminal value, dividendos, recompras<i>Clases 19 y 20 · nuevo</i></div>
+</div>
+<p class="arrow">La idea que une todo el curso: <b>valor = flujos de caja futuros descontados a la tasa que corresponde a su riesgo</b>. Los bloques en rojo son materia nueva desde el midterm: lo más probable es que pesen más en el final.</p>
+</div>
+</header>
+
+<nav class="nav" aria-label="Secciones">
+<a href="#plan">Plan</a><a href="#t1">1 Intro</a><a href="#t2">2 Estados y CF</a><a href="#t3">3 Ratios y EFN</a><a href="#t4">4 TVM</a><a href="#t5">5 NPV e IRR</a><a href="#t6">6 Flujos de proyecto</a><a href="#t7">7 Sensibilidad y opciones</a><a href="#t8">8 Riesgo y carteras</a><a href="#t9">9 CAPM y beta</a><a href="#t10">10 WACC y Nike</a><a href="#t11">11 M&amp;M</a><a href="#t12">12 Distress y Chipotle</a><a href="#t13">13 Valoración</a><a href="#t14">14 Dividendos</a><a href="#t15">15 Por si acaso</a><a href="#mid">Midterm</a><a href="#prac">Práctica</a><a href="#excel">Excel</a>
+</nav>
+
+<main class="band">
+<div class="wrap">
+
+<div class="warn" id="plan">
+<h2>Antes de empezar: 3 avisos importantes</h2>
+<ol>
+<li><b>Apuntes permitidos.</b> En el midterm el profesor dijo que podías llevar slides impresos y tus propios apuntes de clase, pero <i>"nothing that wasn't used in class"</i>, y el syllabus prohíbe usar IA en las evaluaciones. Lo más seguro: usa esta guía para estudiar y <b>copia a mano</b> la hoja de fórmulas (cheat sheet) con tus palabras. Copiarla además te ayuda a memorizar. Si quieres llevarla impresa, pregúntale antes al profesor si está permitido.</li>
+<li><b>Lo que falta.</b> El syllabus pone M&amp;A para el 8 de dic. y el repaso del final para el 10 de dic. Esas slides aún no están en Canvas. Ve al repaso: ahí dirá qué entra exactamente y si se puede usar Excel. El tema 15 te da lo básico por si acaso.</li>
+<li><b>HW5 (vence el 12 de dic.).</b> Hazla tú: el syllabus prohíbe la IA en los deberes. Esta guía te prepara para hacerla sola.</li>
+</ol>
+<h3>Plan de estudio de 5 días</h3>
+<div class="plan">
+<div><b>Día 1 · Temas 1 a 5</b>Finanzas básicas, TVM, NPV/IRR. Rehaz las preguntas 1 a 3 del midterm sin mirar la solución.</div>
+<div><b>Día 2 · Temas 6 a 8</b>Flujos de proyecto, EAC, break-even, árboles de decisión, carteras. Rehaz las preguntas 4 a 6 del midterm y la práctica del midterm.</div>
+<div><b>Día 3 · Temas 9 y 10</b>CAPM, beta, WACC, caso Nike. Problemas P1 a P3.</div>
+<div><b>Día 4 · Temas 11 y 12</b>M&amp;M, beta apalancada, distress, caso Chipotle. Problemas P4 a P7.</div>
+<div><b>Día 5 · Temas 13 y 14 + repaso</b>Valoración y dividendos, problemas P8 a P12, preguntas tipo test. Escribe tu cheat sheet a mano.</div>
+</div>
+</div>
+
+<!-- ============ T1 ============ -->
+<section class="topic" id="t1">
+<h2>1. Qué es Corporate Finance</h2>
+<p class="tag">Clase 1 (10 sep) · Capítulo 1 · Solo teoría, puede caer en preguntas tipo test</p>
+<p><b>Idea:</b> el director financiero toma 3 decisiones, y su objetivo es <b>maximizar el valor de mercado de las acciones de los dueños actuales</b>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Decisión</th><th>Pregunta</th><th>Lado del balance</th></tr></thead>
+<tbody>
+<tr><td data-l="Decisión"><b>Capital budgeting</b></td><td data-l="Pregunta">¿En qué activos de largo plazo invertir?</td><td data-l="Lado">Activos (izquierda)</td></tr>
+<tr><td data-l="Decisión"><b>Capital structure</b></td><td data-l="Pregunta">¿Cómo conseguir el dinero (deuda o acciones)?</td><td data-l="Lado">Pasivo + patrimonio (derecha)</td></tr>
+<tr><td data-l="Decisión"><b>Working capital management</b></td><td data-l="Pregunta">¿Cómo gestionar el efectivo del día a día?</td><td data-l="Lado">Activo y pasivo corriente</td></tr>
+</tbody></table></div>
+<h3>Formas de empresa</h3>
+<ul>
+<li><b>Sole proprietorship</b> (un dueño): barata y fácil de crear, pero <b>unlimited liability</b> (el dueño responde con su patrimonio personal), vida limitada y difícil conseguir mucho dinero.</li>
+<li><b>Partnership</b>: <i>general partners</i> con responsabilidad ilimitada; <i>limited partners</i> con responsabilidad limitada, pero tiene que haber al menos un general partner.</li>
+<li><b>Corporation</b>: entidad legal separada. Ventajas: <b>limited liability</b>, vida ilimitada y acciones fáciles de vender, así que consigue dinero con facilidad. Desventajas: <b>double taxation</b> (la empresa paga impuestos y el accionista vuelve a pagar por los dividendos) y más trámites (articles of incorporation, bylaws). Tres grupos: accionistas, consejo (board of directors) y directivos (officers). Pueden solaparse: un CEO puede ser accionista y consejero. No todas las corporations cotizan en bolsa.</li>
+</ul>
+<h3>Agency problem</h3>
+<p>Los accionistas (<b>principals</b>) contratan a directivos (<b>agents</b>) que pueden buscar sus propios intereses: privilegios (perks), supervivencia, independencia o tamaño en vez de valor. Soluciones: <b>compensación por incentivos</b> (acciones u opciones) y el <b>control corporativo</b> (la amenaza de una adquisición hostil disciplina a los directivos). Otros <b>stakeholders</b>: empleados, clientes, proveedores, gobierno.</p>
+<div class="trap">El objetivo correcto NO es maximizar beneficios, ventas ni cuota de mercado. Es <b>maximizar el valor de mercado del equity</b> (precio de la acción).</div>
+</section>
+
+<!-- ============ T2 ============ -->
+<section class="topic" id="t2">
+<h2>2. Estados financieros y cash flow</h2>
+<p class="tag">Clase 2 (15 sep) · Capítulos 2 y 3 · Pregunta 1 de la práctica del midterm</p>
+<div class="eq">
+<p><b>Balance:</b> Activos = Pasivos + Patrimonio (Equity)</p>
+<p><b>Income statement:</b> Ventas − COGS − Depreciación = <b>EBIT</b> → − Intereses = <b>EBT</b> → − Impuestos = <b>Net Income</b></p>
+<p><b>Net Working Capital</b> (NWC) = Activo corriente − Pasivo corriente</p>
+</div>
+<ul>
+<li><b>Liquidez</b>: rapidez para convertir un activo en efectivo sin perder valor. El inventario es menos líquido que las cuentas por cobrar (receivables) porque primero hay que venderlo.</li>
+<li><b>Book vs market value</b>: la contabilidad (GAAP) registra a coste histórico. Al gerente le importa el <b>valor de mercado</b>.</li>
+<li><b>Tasa media vs marginal</b>: la <b>marginal</b> es la que se paga por el siguiente dólar. Para evaluar un proyecto nuevo se usa siempre la <b>marginal</b>. En el curso casi siempre t = 21% (tasa corporativa fija de EE. UU.).</li>
+<li>La depreciación <b>no es salida de caja</b>, pero reduce impuestos.</li>
+</ul>
+<h3>Cash Flow Identity (lo más importante del tema)</h3>
+<div class="eq">
+<p>CF(A) = CF(B) + CF(S)</p>
+<p><b>Operating Cash Flow</b> (OCF) = EBIT + Depreciación − Impuestos</p>
+<p><b>Cash flow from assets</b> CF(A) = OCF − Capital spending − ΔNWC</p>
+<p><b>Capital spending</b> = Activo fijo neto final − inicial + Depreciación</p>
+<p><b>CF a acreedores</b> CF(B) = Intereses − Nueva deuda neta</p>
+<p><b>CF a accionistas</b> CF(S) = Dividendos − Nuevo equity neto (emisión − recompra)</p>
+</div>
+<div class="ex"><b>Ejemplo de clase (U.S. Composite, en millones):</b> EBIT 159, Depreciación 90, Impuestos 15 → OCF = <b>234</b>. Capital spending = 198 − 25 = 173. ΔNWC = 271 − 252 = 19. CF(A) = 234 − 173 − 19 = <b>42</b>. Acreedores: intereses 49 + amortización 73 − nueva deuda 86 = <b>36</b>. Accionistas: dividendos 43 + recompra 6 − emisión 43 = <b>6</b>. Comprobación: 36 + 6 = 42 ✓</div>
+<div class="ex"><b>Práctica del midterm, P1 (Clover Corp):</b> Ventas 450.000, COGS 230.000, Dep. 20.000, Intereses 24.500, CapEx 100.000, ΔNWC 35.500, t = 21%.<br>
+EBIT = 450.000 − 230.000 − 20.000 = 200.000 · EBT = 175.500 · Impuestos = 36.855 · <b>NI = 138.645</b><br>
+<b>OCF</b> = EBIT + Dep − Impuestos = 200.000 + 20.000 − 36.855 = <b>183.145</b><br>
+<b>CFA</b> = 183.145 − 100.000 − 35.500 = <b>47.645</b></div>
+<div class="trap">En el OCF los impuestos se calculan sobre el EBT (con intereses), pero los intereses NO se restan en el OCF: van en el cash flow a acreedores.</div>
+<h3>Statement of Cash Flows (contable)</h3>
+<p>Operaciones (NI + depreciación ± cambios en activo y pasivo corriente) + Inversión (compra y venta de activos fijos) + Financiación (deuda, acciones, dividendos) = cambio en caja.</p>
+</section>
+
+<!-- ============ T3 ============ -->
+<section class="topic" id="t3">
+<h2>3. Ratios, planificación financiera (EFN) y crecimiento</h2>
+<p class="tag">Clase 3 (17 sep) · Capítulo 3 · Pregunta 3 del midterm (EFN, 16 pts)</p>
+<p><b>Common-size</b>: el balance se expresa en % del activo total y el income statement en % de ventas. Sirve para comparar empresas de distinto tamaño.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tipo</th><th>Ratio</th><th>Fórmula</th></tr></thead>
+<tbody>
+<tr><td>Liquidez</td><td>Current ratio</td><td>CA / CL</td></tr>
+<tr><td></td><td>Quick ratio</td><td>(CA − Inventario) / CL</td></tr>
+<tr><td>Apalancamiento</td><td>Total debt ratio</td><td>(TA − TE) / TA</td></tr>
+<tr><td></td><td>Debt-equity</td><td>TD / TE</td></tr>
+<tr><td></td><td>Equity multiplier</td><td>TA / TE = 1 + D/E</td></tr>
+<tr><td>Cobertura</td><td>Interest coverage (TIE)</td><td>EBIT / Intereses</td></tr>
+<tr><td></td><td>Cash coverage</td><td>(EBIT + D&amp;A) / Intereses</td></tr>
+<tr><td>Rotación</td><td>Inventory turnover</td><td>COGS / Inventario · Días = 365 / turnover</td></tr>
+<tr><td></td><td>Receivables turnover</td><td>Ventas / Cuentas por cobrar · Días = 365 / turnover</td></tr>
+<tr><td></td><td>Total asset turnover</td><td>Ventas / TA</td></tr>
+<tr><td>Rentabilidad</td><td>Profit margin</td><td>NI / Ventas (también EBIT margin, EBITDA margin)</td></tr>
+<tr><td></td><td>ROA · ROE</td><td>NI / TA · NI / TE</td></tr>
+<tr><td>Mercado</td><td>P/E · Market-to-book</td><td>Precio / EPS · Precio / Book value por acción</td></tr>
+</tbody></table></div>
+<div class="eq"><p><b>DuPont:</b> ROE = Profit margin × Total asset turnover × Equity multiplier = <span class="f"><span>NI</span><span>Ventas</span></span>×<span class="f"><span>Ventas</span><span>TA</span></span>×<span class="f"><span>TA</span><span>TE</span></span></p>
+<p>Eficiencia operativa × eficiencia en el uso de activos × apalancamiento financiero</p></div>
+<p>Un ratio se compara con <b>la propia empresa en el tiempo</b> y con <b>la industria</b>. Problema: en empresas diversificadas es difícil saber con qué industria compararlas. Un total asset turnover &lt; 1 es normal en industrias intensivas en capital (utilities, telecom).</p>
+<h3>Percentage of sales approach y EFN</h3>
+<p>Supuestos: costes, activos y cuentas por pagar (<b>spontaneous liabilities</b>) crecen en proporción a las ventas. La deuda y el capital social no cambian solos: dependen de decisiones de la dirección. Los beneficios retenidos crecen en NI × (1 − payout).</p>
+<div class="eq"><p><b>EFN</b> = <span class="f"><span>Activos</span><span>Ventas</span></span>×ΔVentas − <span class="f"><span>Spontaneous liab.</span><span>Ventas</span></span>×ΔVentas − PM × Ventas<sub>próximo año</sub> × (1 − payout)</p>
+<p>Capital intensity ratio = Activos / Ventas · b = retention (plowback) ratio = 1 − payout</p></div>
+<div class="ex"><b>Ejemplo de clase (Rosengarten):</b> Ventas 1.000 → 1.250, Activos 3.000, AP 300, PM 13,2%, payout 1/3.<br>EFN = (3.000/1.000)(250) − (300/1.000)(250) − 0,132 × 1.250 × (1 − 0,3333) = 750 − 75 − 110 = <b>565</b></div>
+<div class="ex"><b>Midterm P3 (Cubic Corp):</b> Ventas 400.000 → 1.200.000, NI 50.000 (PM 12,5%), Activos 750.000, AP 200.000, sin dividendos.<br>EFN = (750/400)(800.000) − (200/400)(800.000) − 0,125 × 1.200.000 × 1 = 1.500.000 − 400.000 − 150.000 = <b>950.000</b></div>
+<div class="ex"><b>Práctica del midterm, P2 (ABC):</b> Ventas 10.800 → 21.600, costes 6.400, activos 64.800, payout 10%. PM = 4.400/10.800 = 40,74%.<br>EFN = 6 × 10.800 − 0 − 0,4074 × 21.600 × 0,9 = 64.800 − 7.920 = <b>56.880</b> (la deuda no es espontánea, así que no se resta).</div>
+<div class="ex"><b>Ejemplo del final de la clase 3 (Charming Florist):</b> ventas +16% hasta 350M. CA 20%, FA 70%, AP 15% de ventas. PM 9%, payout 30%.<br>Ventas actuales = 350/1,16 = 301,72 → ΔVentas = 48,28. EFN = (0,90 − 0,15)(48,28) − 0,09 × 350 × 0,70 = 36,21 − 22,05 = <b>14,16M</b></div>
+<div class="eq">
+<p><b>Internal growth rate</b> = <span class="f"><span>ROA × b</span><span>1 − ROA × b</span></span> (crecer solo con beneficios retenidos, sin financiación externa)</p>
+<p><b>Sustainable growth rate</b> = <span class="f"><span>ROE × b</span><span>1 − ROE × b</span></span> (crecer manteniendo constante el ratio deuda/equity)</p>
+</div>
+<p>La <b>sustainable es mayor</b> que la internal porque permite emitir deuda (ROE &gt; ROA). Factores del crecimiento: profit margin, política de dividendos, apalancamiento y asset turnover.</p>
+<div class="trap">En el EFN se usa PM × ventas del <b>próximo año</b>, no las actuales. Y las cuentas por pagar sí se restan; la deuda bancaria no.</div>
+</section>
+
+<!-- ============ T4 ============ -->
+<section class="topic" id="t4">
+<h2>4. Valor del dinero en el tiempo (TVM)</h2>
+<p class="tag">Clase 4 (22 sep) · Capítulo 4 · Base de todo el curso · Midterm P1</p>
+<div class="eq">
+<p>FV = PV(1 + r)<sup>t</sup> · PV = <span class="f"><span>FV</span><span>(1 + r)<sup>t</sup></span></span> · NPV = −Coste + PV</p>
+<p><b>Perpetuidad:</b> PV = <span class="f"><span>C</span><span>r</span></span> · <b>Perpetuidad creciente:</b> PV = <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span> (exige r &gt; g; C<sub>1</sub> es el flujo del <b>año que viene</b>)</p>
+<p><b>Anualidad:</b> PV = <span class="f"><span>C</span><span>r</span></span>[1 − <span class="f"><span>1</span><span>(1 + r)<sup>T</sup></span></span>] = C × PVIFA<sub>r,T</sub></p>
+<p><b>Anualidad creciente:</b> PV = <span class="f"><span>C<sub>1</sub></span><span>r − g</span></span>[1 − (<span class="f"><span>1 + g</span><span>1 + r</span></span>)<sup>T</sup>]</p>
+<p><b>Capitalización m veces al año:</b> FV = PV(1 + r/m)<sup>mT</sup> · <b>EAR</b> = (1 + APR/m)<sup>m</sup> − 1 · <b>Continua:</b> FV = PV·e<sup>rT</sup></p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Ejemplo de clase</th><th>Solución</th></tr></thead>
+<tbody>
+<tr><td>Pagan 10.000 en 1 año, cuesta 9.500, r = 5%</td><td>PV = 9.523,81 → NPV = <b>+23,81</b>: comprar</td></tr>
+<tr><td>Dividendo de 2 crece al 30% durante 5 años</td><td>2(1,30)<sup>5</sup> = <b>7,43</b></td></tr>
+<tr><td>3.000 al 10%, ¿cuánto tarda en llegar a 6.000?</td><td>t = ln 2 / ln 1,1 = <b>7,27 años</b></td></tr>
+<tr><td>200, 400, 600, 800 (años 1 a 4) al 12%; precio 1.500</td><td>PV = <b>1.432,93</b> &lt; 1.500: no comprar</td></tr>
+<tr><td>Dividendo de 1,30, g = 5% para siempre, r = 10%</td><td>1,30 / 0,05 = <b>26</b></td></tr>
+<tr><td>3M en 1 año, crece al 3%, 6 años, r = 14%</td><td>Anualidad creciente = <b>12,44M</b></td></tr>
+<tr><td>Midterm 1c: 2M al año durante 15 años, r = 16%</td><td>PV = 2M × 5,5755 = <b>11,15M</b> &gt; 10,5M: invertir</td></tr>
+</tbody></table></div>
+<div class="trap">La perpetuidad creciente usa C<sub>1</sub>. Si te dan el dividendo de hoy D<sub>0</sub>, primero calcula D<sub>1</sub> = D<sub>0</sub>(1 + g). Y la fórmula da el valor un periodo antes del primer flujo.</div>
+</section>
+
+<!-- ============ T5 ============ -->
+<section class="topic" id="t5">
+<h2>5. Reglas de inversión: NPV, payback, IRR, PI</h2>
+<p class="tag">Clase 5 (24 sep) · Capítulo 5 · Midterm P2 (16 pts) · Práctica P3 a P5</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Método</th><th>Aceptar si…</th><th>Ventajas</th><th>Desventajas</th></tr></thead>
+<tbody>
+<tr><td data-l="Método"><b>NPV</b></td><td data-l="Aceptar">NPV &gt; 0; entre excluyentes, el mayor NPV</td><td data-l="Ventajas">Usa todos los flujos, descuenta bien y es aditivo. <b>Es la regla correcta.</b></td><td data-l="Desventajas">Hay que estimar la tasa de descuento</td></tr>
+<tr><td data-l="Método"><b>Payback</b></td><td data-l="Aceptar">Payback &lt; plazo fijado por la dirección</td><td data-l="Ventajas">Fácil de entender; favorece la liquidez</td><td data-l="Desventajas">Ignora el valor del dinero en el tiempo y los flujos posteriores, sesgo contra proyectos largos, límite arbitrario</td></tr>
+<tr><td data-l="Método"><b>IRR</b></td><td data-l="Aceptar">IRR &gt; r (flujos convencionales e independientes)</td><td data-l="Ventajas">Fácil de comunicar</td><td data-l="Desventajas">IRR múltiples si el signo cambia más de una vez; problemas de escala y timing en excluyentes; supone reinversión a la IRR</td></tr>
+<tr><td data-l="Método"><b>PI</b></td><td data-l="Aceptar">PI = PV flujos futuros / inversión &gt; 1</td><td data-l="Ventajas">Útil con capital racionado</td><td data-l="Desventajas">Falla con proyectos excluyentes</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Proyectos de financiación</b> (primero entra dinero y luego sale): aceptar si <b>IRR &lt; r</b>.</li>
+<li><b>Mutuamente excluyentes</b>: decide por NPV. La IRR falla por <b>escala</b> (200% sobre $1 frente a 20% sobre $10.000) y por <b>timing</b>.</li>
+<li><b>Crossover rate</b>: la IRR de los flujos (A − B). Por debajo de esa tasa gana un proyecto y por encima el otro.</li>
+<li>Para el <b>payback</b> se van sumando los flujos acumulados hasta recuperar la inversión: años completos + lo que falta / flujo del año siguiente.</li>
+</ul>
+<div class="ex"><b>Ejemplo de clase:</b> −165.000; 63.120; 70.800; 91.080 al 12% → NPV = <b>12.627</b>; IRR = <b>16,13%</b>.<br>
+<b>Timing:</b> A = (−10.000; 10.000; 1.000; 1.000) con IRR 16,04%; B = (−10.000; 1.000; 1.000; 12.000) con IRR 12,94%. Crossover = IRR(A − B) = <b>10,55%</b>: si r &gt; 10,55% gana A; si r &lt; 10,55% gana B.</div>
+<div class="ex"><b>Práctica P4:</b> −300.000; 120.000; 140.000; 200.000. Acumulado: −180.000 tras el año 1, −40.000 tras el año 2. Payback = 2 + 40.000/200.000 = <b>2,2 años</b>.<br>
+<b>Práctica P3:</b> −400.000; 100.000; 140.000; 200.000 al 12% → NPV = <b>−56.751</b>. Anualidad de 150.000 durante 25 años al 12% → PV = <b>1.176.471</b>.<br>
+<b>Midterm P2:</b> Northeast IRR 27,67%, Southwest IRR 23,35%, ambas &gt; 18% → si son independientes, aceptar las dos. Con payback máximo de 3 años, solo pasa Southwest (inversión 500.000, recuperada antes del año 3).</div>
+<div class="trap">Si los proyectos son mutuamente excluyentes, NO elijas por la IRR más alta: elige por el NPV más alto. La única excepción es la que usó el profesor en la práctica P5: allí la IRR más alta también era la única por encima de r.</div>
+</section>
+
+<!-- ============ T6 ============ -->
+<section class="topic" id="t6">
+<h2>6. Flujos de caja de un proyecto, OCF y EAC</h2>
+<p class="tag">Clase 6 (29 sep) · Capítulo 6 · Midterm P6 (20 pts, la que más vale) · Práctica P6 y P7</p>
+<p><b>Solo cuentan los flujos incrementales</b>: los que existen porque haces el proyecto.</p>
+<ul>
+<li><b>Sunk costs</b> (ya gastados): <b>se ignoran</b>. Ejemplo de clase: los 500.000 de consultoría y los 50.000 de viajes NO son relevantes.</li>
+<li><b>Opportunity costs</b> (lo que dejas de ganar con un activo, por ejemplo venderlo o alquilarlo): <b>se incluyen</b>.</li>
+<li><b>Side effects</b>: <b>erosion/cannibalization</b> (resta ventas de tus productos actuales; el "Osborne effect") y <b>synergies</b> (suma ventas). Los dos se incluyen.</li>
+<li><b>Intereses: NO se restan</b>. La financiación ya está en la tasa de descuento.</li>
+<li>El NWC se invierte al principio y <b>se recupera al final</b>.</li>
+<li>El salvage value se toma <b>después de impuestos</b>: salvage × (1 − t) si el activo está totalmente depreciado.</li>
+</ul>
+<div class="eq">
+<p><b>Cash flow del proyecto</b> = OCF − CapEx − ΔNWC</p>
+<p>Estándar: OCF = EBIT − Impuestos + Dep</p>
+<p>Top-down: OCF = Ventas − Costes de caja − Impuestos</p>
+<p>Bottom-up: OCF = NI + Dep (solo si no hay intereses)</p>
+<p><b>Tax shield:</b> OCF = (Ventas − Costes)(1 − t) + Dep × t</p>
+</div>
+<div class="ex"><b>Ejemplo de clase:</b> Ventas 1.000, costes de caja 600, Dep 200, t = 21% → EBIT 200, impuestos 42 → OCF = 200 − 42 + 200 = <b>358</b>. Por tax shield: 400 × 0,79 + 200 × 0,21 = 316 + 42 = <b>358</b> ✓</div>
+<div class="ex"><b>Midterm P6 (Aurum):</b> Inversión 1.000.000, SL 8 años, ventas 1.300.000, costes 800.000, t = 21%, r = 12%.<br>Dep = 125.000 · EBT = 375.000 · Impuestos = 78.750 · <b>NI = 296.250</b> · <b>OCF = 421.250</b><br>NPV = −1.000.000 + 421.250 × PVIFA(12%, 8 = 4,968) = <b>1.092.618</b></div>
+<div class="ex"><b>Práctica P7 (Monet):</b> Equipo 800.000, SL 5 años, salvage 300.000, ventas 450.000, costes 50.000, t = 21%, r = 15%.<br>Dep = 160.000 → OCF = 400.000 × 0,79 + 160.000 × 0,21 = <b>349.600</b>. Salvage después de impuestos = 300.000 × 0,79 = 237.000.<br>Flujos: año 0 −800.000; años 1 a 4: 349.600; año 5: 349.600 + 237.000 = 586.600 → NPV = <b>489.744</b></div>
+<div class="ex"><b>Ejemplo de clase (Surf lamp):</b> 10.000 unidades el año 1, crecen un 8%; precio 71, coste variable 16, fijos 140.000; equipo 465.000 SL 5 años; NWC 75.000; t = 21%; r = 18%.<br>OCF<sub>1</sub> = (55 × 10.000 − 140.000 − 93.000)(0,79) + 93.000 = 343.430 (y luego 378.190, 415.731, 456.275, 500.062). Año 0: −540.000. El año 5 recupera los 75.000 de NWC → NPV ≈ <b>762.386</b></div>
+<h3>Vidas distintas: Equivalent Annual Cost (EAC)</h3>
+<div class="eq"><p>EAC = <span class="f"><span>NPV (de costes)</span><span>PVIFA<sub>r,T</sub></span></span> → elige el <b>menor coste anual</b></p></div>
+<div class="ex"><b>Ejemplo de clase:</b> Cadillac (4.000 + 100 al año durante 10 años) NPV = −4.614,46 → EAC = <b>750,98</b>. Cheapskate (1.000 + 500 al año durante 5 años) NPV = −2.895,39 → EAC = <b>763,80</b>. Gana el Cadillac, aunque a primera vista parecía más caro.<br>
+<b>Práctica P6 (impresoras 3D):</b> 80.000, 8 años, costes de 10.000 al año, SL, t = 21%, r = 14%. OCF = −10.000 × 0,79 + 10.000 × 0,21 = −5.800 → NPV = −80.000 − 5.800 × 4,6389 = −106.905 → EAC = <b>−23.046 al año</b></div>
+<div class="trap">Olvidar el tax shield de la depreciación, olvidar recuperar el NWC al final o no aplicar impuestos al salvage.</div>
+</section>
+
+<!-- ============ T7 ============ -->
+<section class="topic" id="t7">
+<h2>7. Sensibilidad, escenarios, break-even, opciones reales y árboles de decisión</h2>
+<p class="tag">Clases 7 y 8 (1 y 6 oct) · Capítulo 7 · Midterm P5 (16 pts) · Práctica P8</p>
+<ul>
+<li><b>Sensitivity analysis</b> ("what-if"): cambias <b>una</b> variable y el resto queda igual. Muestra qué variable hay que estudiar más. Limitación: las variables suelen moverse juntas.</li>
+<li><b>Scenario analysis</b>: cambias <b>varias variables a la vez</b> (escenario pesimista, base y optimista).</li>
+</ul>
+<div class="eq">
+<p><b>Accounting break-even</b> (NI = 0): Q = <span class="f"><span>FC + Dep</span><span>P − v</span></span> · <b>Cash break-even</b> (OCF = 0): Q = <span class="f"><span>FC</span><span>P − v</span></span></p>
+<p><b>Financial break-even</b> (NPV = 0): el Q con el que OCF = EAC de la inversión → Q = <span class="f"><span>FC + (EAC − Dep × t)/(1 − t)</span><span>P − v</span></span></p>
+</div>
+<div class="ex"><b>Ejemplo de clase (lanzamiento de producto):</b> 1,45M, 4 años, SL, 200 unidades, P = 15.900, v = 9.400, FC = 525.000, r = 12%, t = 21%.<br>
+Base: OCF = 688.375 → NPV = <b>640.835</b>. Mejor caso (Q 220, v 8.460, FC 472.500) NPV = <b>1.574.963</b>. Peor caso (Q 180, v 10.340, FC 577.500) NPV = <b>−203.071</b>.<br>
+Sensibilidad a FC: cada $1 más de costes fijos baja el NPV en 0,79 × 3,037 = <b>2,40</b>.<br>
+EAC = 1,45M / 3,037 = 477.390 → (6.500Q − 525.000)(0,79) + 362.500 × 0,21 = 477.390 → <b>Q = 159</b> (financial BE). Accounting BE = 137 unidades; cash BE = 81.</div>
+<div class="ex"><b>Ejemplo de clase:</b> P = 28, v = 16, FC = 245.000, Q = 61.000, inversión 655.000 en 4 años, t = 21% → OCF = 419.118; cada unidad extra suma (28 − 16)(0,79) = <b>9,48</b> al OCF.</div>
+<h3>Opciones reales</h3>
+<p>Valor del proyecto = NPV sin opciones + valor de las opciones. Tipos: <b>expandir</b> (vale si la demanda sale alta), <b>abandonar</b> (vale si sale baja) y <b>timing</b>, es decir, esperar (vale si las condiciones mejoran). Una máquina versátil vale más que una especializada porque trae opciones.</p>
+<div class="ex"><b>Pozo de petróleo:</b> cuesta 300; 50% éxito (575) y 50% fracaso (0); r = 10%.<br>Sin opción: −300 + 0,5(575)/1,1 = <b>−38,64</b> → rechazar. Con la opción de vender el equipo por 250 si fracasa: −300 + (0,5 × 575 + 0,5 × 250)/1,1 = <b>+75</b> → aceptar. Valor de la opción = 75 − (−38,64) = <b>113,64</b></div>
+<h3>Árboles de decisión</h3>
+<p>Cuadrado = decisión; círculo = azar o información. Se resuelven <b>de derecha a izquierda</b>: en cada nodo de decisión elige el mejor valor, en cada nodo de azar calcula el valor esperado y luego descuenta.</p>
+<div class="ex"><b>Midterm P5 (Gordon Gases):</b> vender hoy por 3M, o invertir 2M: 20% de éxito (vender por 12M en 1 año) y 80% de fracaso (vender por 1,5M); r = 14%.<br>NPV(invertir) = −2M + (0,2 × 12M + 0,8 × 1,5M)/1,14 = −2 + 3,6/1,14 = <b>1,16M</b> &lt; 3M → <b>vender ya</b>.</div>
+<div class="ex"><b>Práctica P8:</b> coste 0,5M; 25% éxito (9M) y 75% fracaso (2M), o vender el equipo por 3M; r = 10%. Si fracasa, conviene vender (3M &gt; 2M). Valor esperado en el año 1 = 0,25 × 9 + 0,75 × 3 = 4,5M → NPV = −0,5 + 4,5/1,1 = <b>3,59M</b>. Sin opción: −0,5 + 3,75/1,1 = 2,91M. <b>Opción de abandono = 0,68M</b></div>
+<div class="ex"><b>Guion de Carl:</b> 40.000 hoy, o 1,25% de un beneficio de 75M. P(buen guion) = 10% y P(buena película) = 40%. Valor esperado = 0,10 × 0,40 × 937.500 = <b>37.500</b> &lt; 40.000 → Carl decidió mal.<br>
+<b>Abandono (7.400 unidades × 63, 10 años, r = 14%, inversión 1,9M):</b> NPV base = <b>531.753</b>. En el año 1 el proyecto vale 466.200 × PVIFA(14%, 9) = 2,306M. Conviene abandonar si las ventas esperadas caen por debajo de 1,3M / (63 × 4,9464) ≈ <b>4.172 unidades</b>. Los 1,3M son el coste de oportunidad de seguir.</div>
+</section>
+
+<!-- ============ T8 ============ -->
+<section class="topic" id="t8">
+<h2>8. Riesgo, rentabilidad y carteras</h2>
+<p class="tag">Clases 9 a 11 (8 a 15 oct) · Capítulos 10 y 11 · Midterm P4 (16 pts) · Práctica P9</p>
+<div class="eq">
+<p><b>Retorno %</b> = <span class="f"><span>Div<sub>1</sub> + (P<sub>1</sub> − P<sub>0</sub>)</span><span>P<sub>0</sub></span></span> = dividend yield + capital gains yield</p>
+<p><b>Holding period return</b> = (1 + R<sub>1</sub>)(1 + R<sub>2</sub>)…(1 + R<sub>T</sub>) − 1</p>
+<p><b>Media geométrica</b> = [(1 + R<sub>1</sub>)…(1 + R<sub>T</sub>)]<sup>1/T</sup> − 1 · <b>Media aritmética</b> = ΣR / T (la aritmética ≥ la geométrica)</p>
+<p><b>Esperado:</b> E(R) = Σ p<sub>i</sub>R<sub>i</sub> · <b>Varianza:</b> σ² = Σ p<sub>i</sub>(R<sub>i</sub> − E(R))² · σ = √σ²</p>
+<p><b>Covarianza:</b> σ<sub>AB</sub> = Σ p<sub>i</sub>(R<sub>A,i</sub> − E(R<sub>A</sub>))(R<sub>B,i</sub> − E(R<sub>B</sub>)) · <b>Correlación:</b> ρ = <span class="f"><span>σ<sub>AB</sub></span><span>σ<sub>A</sub>σ<sub>B</sub></span></span> (entre −1 y +1)</p>
+<p><b>Cartera:</b> E(R<sub>P</sub>) = X<sub>A</sub>E(R<sub>A</sub>) + X<sub>B</sub>E(R<sub>B</sub>)</p>
+<p>σ<sub>P</sub>² = X<sub>A</sub>²σ<sub>A</sub>² + X<sub>B</sub>²σ<sub>B</sub>² + 2X<sub>A</sub>X<sub>B</sub>σ<sub>AB</sub> &nbsp;(σ<sub>AB</sub> = ρσ<sub>A</sub>σ<sub>B</sub>)</p>
+</div>
+<div class="ex"><b>XYZ:</b> 100 acciones a 45, dividendos de 27 en total, precio final 48 → ganancia en $ = 27 + 300 = <b>327</b>. Dividend yield = 0,27/45 = 0,6%; capital gains yield = 3/45 = 6,67%; total = <b>7,27%</b>.<br>
+<b>Retornos 10%, −5%, 20%, 15%:</b> HPR = 1,1 × 0,95 × 1,2 × 1,15 − 1 = <b>44,21%</b>; geométrica = <b>9,58%</b>; aritmética = 10%.</div>
+<div class="ex"><b>Fondo de acciones y fondo de bonos</b> (3 escenarios, cada uno con probabilidad 1/3): acciones −7%, 12%, 28% → E = <b>11%</b>, σ² = 0,0205, σ = 14,3%. Bonos 17%, 7%, −3% → E = <b>7%</b>, σ² = 0,0067, σ = 8,2%.<br>Cov = <b>−0,0117</b> → ρ ≈ <b>−0,999</b>. Cartera 50/50: E = 9%, σ = <b>3,08%</b>, menos riesgo que cualquiera de los dos por separado: eso es la <b>diversificación</b>.</div>
+<div class="ex"><b>Midterm P4:</b> Alligator −10%, 8%, 32% → E = 10%, var = 0,0296. Crocodile 20%, 10%, 5% → E = 11,7%, var = 0,0039. Cartera 70% Croc + 30% Alli = 0,7 × 11,7 + 0,3 × 10 = <b>11,19%</b>.<br>
+<b>Práctica P9:</b> probabilidades 30% y 70%. A: E = 7,9%, var = 0,000189. B: E = 2%, var = 0,0336. Cartera 60/40 = <b>5,54%</b>.</div>
+<p><b>Historia (1926 a 2023):</b> acciones grandes 12,2% de media frente a T-bills 3,0% → risk premium ≈ <b>9,2%</b>. Para el futuro, ~<b>7%</b> es razonable. A mayor riesgo, mayor rentabilidad media.</p>
+<div class="trap">La varianza se calcula con los retornos en decimales (0,12) o en % al cuadrado, pero no mezcles. La varianza de una cartera NO es la media ponderada de las varianzas: entra la covarianza.</div>
+</section>
+
+<!-- ============ T9 ============ -->
+<section class="topic" id="t9">
+<h2>9. CAPM, beta y Security Market Line</h2>
+<p class="tag">Clases 12 y 13 (20 oct, 3 nov) · Capítulos 11 y 13</p>
+<ul>
+<li><b>Total risk = systematic (market) + unsystematic (idiosyncratic).</b> La diversificación elimina el riesgo no sistemático (huelgas, demandas judiciales, un CEO que se va) pero no el sistemático (tipos de interés, recesión, inflación).</li>
+<li>Como el riesgo diversificable se puede eliminar gratis, el mercado <b>solo paga por el riesgo sistemático</b>, que mide la <b>beta</b>.</li>
+<li><b>CML</b> (Capital Market Line): combinaciones de activo sin riesgo y cartera de mercado M. Todos los inversores eligen un punto de la misma CML según su aversión al riesgo.</li>
+<li><b>SML</b>: el gráfico del CAPM, con la beta en el eje X y E(R) en el eje Y.</li>
+</ul>
+<div class="eq">
+<p><b>CAPM:</b> E(R<sub>i</sub>) = R<sub>F</sub> + β<sub>i</sub>(E(R<sub>M</sub>) − R<sub>F</sub>) &nbsp;&nbsp; (R<sub>M</sub> − R<sub>F</sub> = <b>market risk premium</b>)</p>
+<p><b>Beta:</b> β<sub>i</sub> = <span class="f"><span>Cov(R<sub>i</sub>, R<sub>M</sub>)</span><span>Var(R<sub>M</sub>)</span></span> = <span class="f"><span>ρ<sub>i,M</sub> σ<sub>i</sub></span><span>σ<sub>M</sub></span></span> &nbsp; (la beta del mercado = 1)</p>
+<p><b>Beta de una cartera</b> = media ponderada de las betas</p>
+</div>
+<div class="ex"><b>Portfolio Z:</b> R<sub>F</sub> = 4,8%, R<sub>M</sub> = 12%, Var<sub>M</sub> = 0,0453, ρ = 0,32, Var<sub>Z</sub> = 0,3192.<br>β = 0,32 × √0,3192 / √0,0453 = 0,32 × 0,565 / 0,2128 = <b>0,849</b> → E(R) = 4,8 + 0,849 × 7,2 = <b>10,92%</b><br>
+<b>Portfolio Sigma:</b> 4,3 + 0,8(10,2 − 4,3) = <b>9,02%</b><br>
+<b>Stansfield:</b> β = 1,5, R<sub>F</sub> = 3%, MRP = 7% → 3 + 1,5 × 7 = <b>13,5%</b>. Proyectos con IRR de 25%, 13,5% y 5%: A se acepta, B es indiferente (NPV 0), C se rechaza.</div>
+<h3>De qué depende la beta</h3>
+<ul>
+<li><b>Ciclicidad de los ingresos</b>: más cíclico implica beta más alta (retail, automoción). Cíclico no es lo mismo que variable: los estudios de cine tienen ingresos muy variables pero poco ligados al ciclo económico.</li>
+<li><b>Operating leverage</b>: más costes fijos implica beta más alta.</li>
+<li><b>Financial leverage</b>: más deuda implica una <b>equity beta</b> más alta.</li>
+</ul>
+<p>Problemas al estimarla: cambia con el tiempo, la muestra puede ser pequeña y la afecta el apalancamiento. Soluciones: usar la beta media de la <b>industria</b> (si la empresa se parece al resto) y ajustarla por apalancamiento. Para una empresa que no cotiza, usa empresas comparables.</p>
+<div class="eq"><p><b>Asset beta (sin impuestos, β<sub>debt</sub> = 0):</b> β<sub>asset</sub> = <span class="f"><span>S</span><span>B + S</span></span>β<sub>equity</sub> → β<sub>equity</sub> = β<sub>asset</sub>(1 + <span class="f"><span>B</span><span>S</span></span>)</p></div>
+<div class="ex"><b>Grand Sport:</b> β = 0,90 sin deuda, pasa a deuda/equity = 1 → β<sub>equity</sub> = 0,9 × (1 + 1) = <b>1,8</b></div>
+</section>
+
+<!-- ============ T10 ============ -->
+<section class="topic" id="t10">
+<h2>10. Coste de capital, WACC y caso Nike</h2>
+<p class="tag">Clases 13 y 15 (3 y 10 nov) · Capítulo 13 · Caso Nike · MUY PROBABLE EN EL FINAL</p>
+<p><b>Idea:</b> la WACC es la rentabilidad mínima que exigen <i>todos</i> los inversores (accionistas y acreedores), es decir, el <b>coste de oportunidad</b>. Es la tasa de descuento de un proyecto con el mismo riesgo que la empresa.</p>
+<div class="eq">
+<p><b>Cost of equity (CAPM):</b> R<sub>S</sub> = R<sub>F</sub> + β(R<sub>M</sub> − R<sub>F</sub>)</p>
+<p><b>Cost of equity (DDM):</b> R<sub>S</sub> = <span class="f"><span>D<sub>1</sub></span><span>P<sub>0</sub></span></span> + g</p>
+<p><b>Cost of debt</b> = YTM de la deuda (no el cupón) · después de impuestos = R<sub>B</sub>(1 − t<sub>C</sub>)</p>
+<p><b>Preferred stock:</b> R<sub>P</sub> = D / P<sub>0</sub> (es una perpetuidad)</p>
+<p><b>WACC</b> = <span class="f"><span>S</span><span>S + B</span></span>R<sub>S</sub> + <span class="f"><span>B</span><span>S + B</span></span>R<sub>B</sub>(1 − t<sub>C</sub>) &nbsp; (pesos a <b>valor de mercado</b>)</p>
+<p><b>Valor de la empresa</b> = PV de los flujos futuros descontados a la WACC → <b>equity = valor de la empresa − deuda</b></p>
+</div>
+<div class="ex"><b>Eastman:</b> β = 1,56, R<sub>F</sub> = 5,24%, MRP = 6%, YTM = 5,86%, t = 21%, deuda 21% y equity 79%.<br>R<sub>S</sub> = 5,24 + 1,56 × 6 = <b>14,60%</b> → WACC = 0,79 × 14,60 + 0,21 × 5,86 × 0,79 = 11,53 + 0,97 = <b>12,51%</b></div>
+<div class="ex"><b>Conglomerate:</b> WACC de la empresa 11,1% (β = 1,3, R<sub>F</sub> = 2%, MRP = 7%). Para un proyecto de <b>electricidad</b> usa la beta de las utilities (0,6): 2 + 0,6 × 7 = <b>6,2%</b>, no el 11,1%. Usar una sola tasa para todo hace aceptar proyectos malos de alto riesgo y rechazar proyectos buenos de bajo riesgo, y con el tiempo la empresa se vuelve más arriesgada.</div>
+<p><b>¿CAPM o DDM?</b> El CAPM ajusta explícitamente por riesgo y sirve para empresas que no pagan dividendos: es el que prefieren académicos y empresas. El DDM encaja con empresas maduras con dividendos estables (utilities) y no sirve para empresas sin dividendos o de crecimiento rápido.</p>
+<h3>Caso Nike (julio 2001): qué hizo mal Joanna Cohen y cómo se corrige</h3>
+<div class="scroll"><table>
+<thead><tr><th>Componente</th><th>Cohen (mal)</th><th>Corrección de clase</th></tr></thead>
+<tbody>
+<tr><td>Pesos D y E</td><td>Valores contables (book): D = 27%, E = 73%</td><td>Valores de <b>mercado</b>: E = 42,09 × 273,3M = 11,503B; D = 1,2966B → <b>D = 10,1%, E = 89,9%</b></td></tr>
+<tr><td>Risk-free</td><td>—</td><td>Bono a <b>20 años, 5,74%</b> (plazo parecido a la vida del activo)</td></tr>
+<tr><td>MRP</td><td>—</td><td>Media geométrica <b>5,9%</b> (la aritmética, 7,5%, también vale)</td></tr>
+<tr><td>Beta</td><td>Media histórica 0,80</td><td><b>0,69</b> (beta del año en curso 2001); 0,80 también se acepta</td></tr>
+<tr><td>Cost of equity</td><td>—</td><td>CAPM: 5,74 + 0,69 × 5,9 = <b>9,8%</b> · DDM: 0,48(1,055)/42,09 + 5,5% = 6,7%</td></tr>
+<tr><td>Cost of debt</td><td>Intereses / deuda media (histórico)</td><td><b>YTM</b> del bono de Nike: cupón 6,75% semestral, precio 95,60, vence en 2021 → <b>7,17%</b> (en Excel con YIELD)</td></tr>
+<tr><td>Impuestos</td><td>38%</td><td>38%</td></tr>
+<tr><td><b>WACC</b></td><td>—</td><td>0,899 × 9,8% + 0,101 × 7,17% × (1 − 0,38) = <b>9,3%</b></td></tr>
+</tbody></table></div>
+<dl class="qa">
+<dt>¿Debió usar una sola WACC con varios segmentos de negocio?</dt><dd>Lo ideal es una WACC por segmento según su riesgo, pero los segmentos de Nike (calzado, ropa) tienen riesgo parecido, así que una sola WACC es razonable.</dd>
+<dt>¿Qué recomienda Kimi Ford?</dt><dd>Con la WACC corregida (~9,3%), el DCF da un valor por acción por encima de 42,09 → Nike está <b>infravalorada → comprar</b>, siempre que se crean las previsiones de la dirección.</dd>
+</dl>
+<div class="trap">Usar valores contables en vez de valores de mercado; usar el cupón en vez de la YTM; olvidar el (1 − t) en el coste de la deuda.</div>
+</section>
+
+<!-- ============ T11 ============ -->
+<section class="topic" id="t11">
+<h2>11. Estructura de capital: Modigliani-Miller</h2>
+<p class="tag">Clases 14 y 18 (5 y 19 nov) · Capítulos 16 y 17 · MUY PROBABLE EN EL FINAL</p>
+<p><b>Notación del profesor:</b> B = valor de la deuda, S = valor del equity, V = B + S, R<sub>B</sub> = coste de la deuda, R<sub>S</sub> = coste del equity apalancado, R<sub>0</sub> = coste del capital sin deuda (unlevered), T<sub>C</sub> = tasa del impuesto de sociedades.</p>
+<p><b>Pie theory:</b> V = B + S. La dirección elige la proporción D/E que hace el pastel lo más grande posible, y eso es también lo mejor para los accionistas.</p>
+<h3>Apalancamiento, EPS y ROE (ejemplo de clase)</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th class="n">Recesión</th><th class="n">Esperado</th><th class="n">Expansión</th></tr></thead>
+<tbody>
+<tr><td>EBIT</td><td class="n">1.000</td><td class="n">2.000</td><td class="n">3.000</td></tr>
+<tr><td>EPS sin deuda (400 acciones)</td><td class="n">2,50</td><td class="n">5,00</td><td class="n">7,50</td></tr>
+<tr><td>ROE sin deuda</td><td class="n">5%</td><td class="n">10%</td><td class="n">15%</td></tr>
+<tr><td>EPS con deuda (240 acciones, 8.000 al 8% → intereses 640)</td><td class="n">1,50</td><td class="n">5,67</td><td class="n">9,83</td></tr>
+<tr><td>ROE con deuda (equity 12.000)</td><td class="n">3,0%</td><td class="n">11,3%</td><td class="n">19,7%</td></tr>
+</tbody></table></div>
+<p>La deuda <b>amplifica</b> el EPS y el ROE: sube en los buenos años y baja en los malos. Más riesgo para el accionista. EBIT de indiferencia: EBIT/400 = (EBIT − 640)/240 → <b>EBIT = 1.600</b>.</p>
+<p><b>Homemade leverage:</b> un inversor puede apalancarse por su cuenta (pedir prestado 800 al 8% y comprar 40 acciones sin deuda da el mismo ROE: 3,0%, 11,3%, 19,7%) o desapalancarse (comprar acciones de la empresa con deuda más parte de su deuda). Por eso, sin impuestos, la estructura de capital no importa.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Sin impuestos</th><th>Con impuestos corporativos</th></tr></thead>
+<tbody>
+<tr><td><b>Prop. I</b></td><td>V<sub>L</sub> = V<sub>U</sub> (la estructura es irrelevante)</td><td>V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>B (la deuda crea valor por el tax shield)</td></tr>
+<tr><td><b>Prop. II</b></td><td>R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(R<sub>0</sub> − R<sub>B</sub>)</td><td>R<sub>S</sub> = R<sub>0</sub> + <span class="f"><span>B</span><span>S</span></span>(1 − T<sub>C</sub>)(R<sub>0</sub> − R<sub>B</sub>)</td></tr>
+<tr><td><b>WACC</b></td><td>Constante = R<sub>0</sub></td><td>Baja al aumentar la deuda</td></tr>
+<tr><td><b>Beta del equity</b></td><td>β<sub>E</sub> = β<sub>A</sub>(1 + B/S)</td><td>β<sub>E</sub> = β<sub>A</sub>[1 + (1 − T<sub>C</sub>)B/S]</td></tr>
+</tbody></table></div>
+<div class="eq"><p>V<sub>U</sub> = <span class="f"><span>EBIT(1 − T<sub>C</sub>)</span><span>R<sub>0</sub></span></span> · PV del tax shield (deuda perpetua) = <span class="f"><span>T<sub>C</sub> R<sub>B</sub> B</span><span>R<sub>B</sub></span></span> = T<sub>C</sub>B</p></div>
+<p><b>Supuestos de M&amp;M:</b> expectativas homogéneas, misma clase de riesgo de negocio, flujos perpetuos y mercados perfectos (competencia perfecta, empresas e inversores piden prestado al mismo tipo, misma información, sin costes de transacción, sin impuestos).</p>
+<p><b>Por qué la deuda "agranda el pastel" con impuestos:</b> los intereses son deducibles, así que el gobierno (G) se lleva una porción menor y queda más para B + S.</p>
+<div class="trap">M&amp;M sin impuestos: la deuda es "barata" (R<sub>B</sub> &lt; R<sub>S</sub>), pero al añadirla el equity se encarece justo lo necesario para que la WACC no cambie. ¿Entonces 100% deuda? No: ver los costes de distress en el tema 12.</div>
+</section>
+
+<!-- ============ T12 ============ -->
+<section class="topic" id="t12">
+<h2>12. Límites a la deuda: distress, teorías y caso Chipotle</h2>
+<p class="tag">Clases 16 a 18 (12 a 19 nov) · Capítulo 17 · Caso Chipotle · MUY PROBABLE EN EL FINAL</p>
+<p>Lo que baja el valor no es el <i>riesgo</i> de quiebra sino los <b>costes</b> de la quiebra, y esos costes los pagan los <b>accionistas</b>.</p>
+<ul>
+<li><b>Costes directos</b>: abogados y gastos administrativos.</li>
+<li><b>Costes indirectos</b>: el negocio se resiente (se pierden ventas, clientes y proveedores).</li>
+<li><b>Agency costs</b> (estrategias egoístas de los accionistas cuando la empresa está en apuros):
+<ol>
+<li><b>Tomar riesgos excesivos</b>: el ejemplo de la apuesta (10% de ganar 1.000, coste 200, r = 50%) tiene NPV = −200 + 100/1,5 = <b>−133</b>, pero el valor del equity sube de 0 a 47 y los bonos bajan de 200 a 20. Se transfiere valor de los acreedores a los accionistas.</li>
+<li><b>Underinvestment</b>: el proyecto del gobierno (350 garantizados, coste 300) tiene NPV = <b>+18,18</b>, pero los accionistas tendrían que poner 100 y solo recibirían 50 → su PV = −54,55 → lo rechazan aunque sea un buen proyecto.</li>
+<li><b>Milking the property</b>: pagar dividendos extraordinarios o aumentar los privilegios antes de quebrar.</li>
+</ol></li>
+</ul>
+<p>Reducción de costes: <b>protective covenants</b> (negativos: "no puedes…"; positivos: "debes…") y <b>debt consolidation</b> (menos acreedores implica menos costes de negociación).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Teoría</th><th>Qué dice</th></tr></thead>
+<tbody>
+<tr><td data-l="Teoría"><b>Trade-off (static)</b></td><td data-l="Qué dice">Tax shield frente a costes de distress → hay una deuda óptima <b>B*</b> donde el valor de la empresa es máximo y la WACC es mínima. V = V<sub>U</sub> + T<sub>C</sub>B − PV(costes de distress).</td></tr>
+<tr><td data-l="Teoría"><b>Signaling</b></td><td data-l="Qué dice">Más deuda indica que la dirección espera beneficios altos (puede pagarla). Engañar con exceso de deuda sale caro a largo plazo.</td></tr>
+<tr><td data-l="Teoría"><b>Agency cost of equity / free cash flow</b></td><td data-l="Qué dice">Con mucho efectivo libre, los directivos lo malgastan. La deuda (y los dividendos) disciplinan, y la deuda lo hace mejor.</td></tr>
+<tr><td data-l="Teoría"><b>Pecking order</b></td><td data-l="Qué dice">1) financiación interna, 2) deuda, 3) acciones (las más "sospechosas"). No hay ratio objetivo; las empresas rentables usan <b>menos</b> deuda; a las empresas les gusta tener financial slack. Contradice el trade-off.</td></tr>
+</tbody></table></div>
+<p><b>En la práctica:</b> la mayoría de las empresas tiene poca deuda y un ratio D/E objetivo, que varía por industria y por país. Más deuda si: son muy rentables (más tax shield), tienen activos tangibles (menor coste de distress) e ingresos estables.</p>
+<h3>Caso Chipotle: ¿endeudarse para recomprar acciones?</h3>
+<p>Datos: equity 11.998M (27,79M acciones × 431,79), sin deuda, beta 1,23, R<sub>F</sub> = 2,69% (bono a 10 años), MRP = 6%, R<sub>B</sub> = 5,1%, t = 34,2%. Tres opciones: emitir 1,15B, 2,3B o 3,45B de deuda y recomprar acciones.</p>
+<div class="eq">
+<p>Tax shield = t × B · Nuevo precio = <span class="f"><span>Equity<sub>0</sub> + t × B</span><span>Acciones<sub>0</sub></span></span> · Acciones recompradas = <span class="f"><span>B</span><span>Nuevo precio</span></span></p>
+<p>β<sub>L</sub> = β<sub>U</sub>[1 + (1 − t)B/S] → R<sub>S</sub> = R<sub>F</sub> + β<sub>L</sub> × MRP → WACC = (B/V)R<sub>B</sub>(1 − t) + (S/V)R<sub>S</sub></p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Deuda (M)</th><th class="n">0</th><th class="n">1.150</th><th class="n">2.300</th><th class="n">3.450</th></tr></thead>
+<tbody>
+<tr><td>Tax shield (M)</td><td class="n">0</td><td class="n">394</td><td class="n">787</td><td class="n">1.181</td></tr>
+<tr><td>Valor de la empresa (M)</td><td class="n">11.998</td><td class="n">12.392</td><td class="n">12.786</td><td class="n">13.179</td></tr>
+<tr><td>Nuevo precio por acción</td><td class="n">431,79</td><td class="n">445,96</td><td class="n">460,12</td><td class="n">474,29</td></tr>
+<tr><td>Acciones recompradas (M)</td><td class="n">0</td><td class="n">2,58</td><td class="n">5,00</td><td class="n">7,27</td></tr>
+<tr><td>Equity beta</td><td class="n">1,230</td><td class="n">1,313</td><td class="n">1,407</td><td class="n">1,517</td></tr>
+<tr><td>Cost of equity</td><td class="n">10,07%</td><td class="n">10,57%</td><td class="n">11,13%</td><td class="n">11,79%</td></tr>
+<tr><td>WACC</td><td class="n">10,07%</td><td class="n">9,90%</td><td class="n">9,73%</td><td class="n">9,58%</td></tr>
+<tr><td>Interest coverage (EBIT/intereses)</td><td class="n">—</td><td class="n">4,58×</td><td class="n">2,29×</td><td class="n">1,53×</td></tr>
+</tbody></table></div>
+<p><b>Conclusiones:</b> más deuda implica más tax shield, precio más alto, equity más caro (más riesgo) y una WACC algo menor. Pero la cobertura de intereses cae mucho (1,53× es peligroso) y Chipotle venía de crisis de seguridad alimentaria (E. coli), con ingresos inciertos. <b>Recomendación razonable:</b> deuda moderada (la opción de 1,15B o como mucho 2,3B), no el máximo, por el riesgo de distress y la pérdida de flexibilidad. ¿Por qué recomprar? Señalar que la acción está infravalorada, aprovechar el tax shield, deuda barata en ese momento y subir el precio por acción.</p>
+<div class="trap">En la recompra, el nuevo precio se calcula ANTES de recomprar: precio = (equity + tax shield) / acciones originales. Después: equity = valor anterior + tB − B.</div>
+</section>
+
+<!-- ============ T13 ============ -->
+<section class="topic" id="t13">
+<h2>13. Valoración de empresas: múltiplos y DCF con terminal value</h2>
+<p class="tag">Clase 19 (1 dic) · Capítulos 13 y 8 · Muy probable: Excel con solución en Canvas</p>
+<div class="eq">
+<p><b>P/E</b> = Precio / EPS → Precio = P/E de comparables × EPS</p>
+<p><b>Enterprise value</b> EV = Equity a mercado + Deuda − Caja · <b>EV/EBITDA</b>, con EBITDA = EBIT + D&amp;A</p>
+<p><b>Free cash flow</b> (CFA*) = EBIT − EBIT × t<sub>C</sub> + Dep − ΔNWC − CapEx &nbsp;(¡el impuesto se calcula sobre el EBIT!)</p>
+<p><b>Terminal value</b> TV<sub>t</sub> = <span class="f"><span>CFA<sub>t+1</sub></span><span>WACC − g</span></span> = <span class="f"><span>CFA<sub>t</sub>(1 + g)</span><span>WACC − g</span></span> &nbsp; o con múltiplo: TV = múltiplo × EBITDA<sub>t</sub></p>
+<p>PV<sub>0</sub> = Σ <span class="f"><span>CFA<sub>t</sub></span><span>(1 + WACC)<sup>t</sup></span></span> + <span class="f"><span>TV<sub>t</sub></span><span>(1 + WACC)<sup>t</sup></span></span> → Equity = PV − Deuda → Precio = Equity / acciones</p>
+</div>
+<p>El P/E depende de las oportunidades de inversión (crecimiento), del riesgo y de las prácticas contables. El EV/EBITDA se ve menos afectado por el apalancamiento que el P/E porque incluye deuda y equity, y el EBITDA va antes de intereses.</p>
+<div class="ex"><b>Naperville:</b> equity 1.400, deuda 400, caja 300, EBIT 500, D&amp;A 100 → EV = 1.500; EBITDA = 600 → <b>EV/EBITDA = 2,5×</b><br>
+<b>Pacific y Atlantic</b> (beneficio de 950.000 perpetuo, r = 11%): P = 950k/0,11 = 8,64M → P/E = 1/0,11 = <b>9,09</b>. Pacific con +245k: P/E = 1.195k/0,11/950k = <b>11,44</b>. Atlantic con +490k: P/E = <b>13,78</b>. Más oportunidades de crecimiento implican un P/E más alto.</div>
+<div class="ex"><b>Happy Times compra Joe's Party Supply (paso a paso):</b><br>
+1) WACC de Happy Times (comprador): w<sub>B</sub> = 145/550 = 26,4%, w<sub>S</sub> = 73,6% → WACC = 0,264 × 5% × 0,79 + 0,736 × 11% = <b>9,14%</b><br>
+2) EBIT: 18,9 el año 1, crece un 10% hasta el año 5: 18,9; 20,79; 22,87; 25,16; 27,67<br>
+3) CFA = EBIT × (1 − 0,21 − 0,09 − 0,15 + 0,08) = 0,63 × EBIT → 11,91; 13,10; 14,41; 15,85; 17,43<br>
+4a) TV<sub>5</sub> con g = 3%: 17,43 × 1,03 / (0,0914 − 0,03) = <b>292,4</b> → PV total = <b>244,2M</b> → equity = 244,2 − 65 = 179,2 → <b>precio máximo ≈ 52,71 por acción</b> (3,4M acciones)<br>
+4b) TV<sub>5</sub> con EV/EBITDA = 9: 9 × (EBIT<sub>5</sub> + Dep<sub>5</sub>) = 9 × 1,08 × 27,67 = <b>269,0</b> → PV = 229,1 → equity 164,1 → <b>≈ 48,26 por acción</b></div>
+<div class="trap">Se descuenta con la WACC del <b>negocio que se compra</b> (aquí el profesor usó la de Happy Times, dando por hecho que el riesgo es parecido). Al equity se le resta la deuda de <b>Joe's</b> (65), no la del comprador. El TV va en el año 5 y se descuenta 5 años, no 6.</div>
+</section>
+
+<!-- ============ T14 ============ -->
+<section class="topic" id="t14">
+<h2>14. Política de dividendos y recompras</h2>
+<p class="tag">Clase 20 (3 dic) · Capítulo 19 · Clase más reciente: probable en el final</p>
+<ul>
+<li><b>Tipos de pago</b>: dividendo regular (normalmente trimestral), extra, liquidating dividend, stock dividend, stock split y recompra de acciones.</li>
+<li><b>Fechas</b>: <b>declaration</b> (el consejo lo anuncia) → <b>ex-dividend</b> (desde ese día, quien compra NO cobra; según la NYSE es 1 día hábil antes del record date) → <b>record</b> (se fija la lista de accionistas) → <b>payment</b> (se paga).</li>
+<li>En un mundo perfecto, el precio <b>cae exactamente lo que vale el dividendo</b> el ex-date. En la realidad cae algo menos por los impuestos.</li>
+</ul>
+<h3>Irrelevancia de los dividendos (M&amp;M) y homemade dividends</h3>
+<p>Sin impuestos, sin costes de transacción y sin incertidumbre, la política de dividendos <b>no cambia el valor</b>: el inversor puede crearse su propio dividendo vendiendo acciones, o reinvertir el que no quiera.</p>
+<div class="ex"><b>Bianchi:</b> acción a 42, dividendo de 2; Bob tiene 80 acciones (riqueza 3.360) y quiere 3 por acción (240). Precio ex-dividendo = 40. Recibe 160 de dividendo y vende 2 acciones a 40 (80) → 240 en efectivo + 78 × 40 = 3.120 → <b>riqueza 3.360</b>, igual que antes.</div>
+<p><b>Nunca</b> se renuncia a un proyecto con NPV positivo para pagar dividendos, y no se emiten acciones para pagarlos.</p>
+<h3>Recompra frente a dividendo</h3>
+<div class="ex"><b>Ejemplo de clase:</b> caja 150.000, otros activos 850.000, 100.000 acciones → precio 10. Se reparten 100.000.<br>
+Dividendo de 1 por acción: valor de la empresa 900.000 / 100.000 = <b>precio 9</b> + 1 en efectivo = 10.<br>
+Recompra de 10.000 acciones a 10: 900.000 / 90.000 = <b>precio 10</b>. El accionista queda igual en los dos casos (sin impuestos).</div>
+<p><b>¿Por qué recompras?</b> Flexibilidad (no compromete como un dividendo), compensación de directivos (las opciones valen más), compensar la dilución por opciones de empleados, señalar que la acción está infravalorada y <b>ventaja fiscal</b> (las plusvalías se pueden diferir).</p>
+<p><b>A favor de dividendos altos:</b> deseo de renta actual, finanzas conductuales (disciplina el gasto), agency costs (menos efectivo libre para malgastar) y señal (subir el dividendo indica confianza, el <b>information content effect</b>). <b>En contra:</b> se pagan impuestos al cobrarlos (las plusvalías se difieren) y pueden obligar a buscar financiación externa cara.</p>
+<p><b>Hechos:</b> cada vez menos empresas pagan dividendos; las empresas <b>suavizan</b> los dividendos (smoothing; en la encuesta, un 93,8% evita recortarlos); los dividendos transmiten información; en 2023 los dividendos fueron ~62% de los beneficios en EE. UU.</p>
+<p><b>Política sensata:</b> a largo plazo, repartir todo el free cash flow; no recortar proyectos con NPV positivo; no empezar a pagar dividendos hasta tener FCF sustancial; dividendo regular acorde con un payout objetivo a largo plazo; dividendo lo bastante bajo como para no necesitar financiación externa; recompras para el efectivo transitorio.</p>
+<div class="eq"><p><b>Stock dividend</b> pequeño &lt; 20 a 25%; grande &gt; 20 a 25%. Un 10% con 100 acciones da 10 acciones más. No sale efectivo y el precio baja en proporción.</p>
+<p><b>Stock split</b> 2-for-1 = stock dividend del 100% → el precio se divide entre 2. Motivo habitual: volver a un "rango de cotización más atractivo".</p>
+<p>Nuevo precio = Precio × <span class="f"><span>acciones antiguas</span><span>acciones nuevas</span></span> (ej.: un 10% a 44 → 40; un 3-for-2 a 90 → 60)</p></div>
+</section>
+
+<!-- ============ T15 ============ -->
+<section class="topic" id="t15">
+<h2>15. Por si acaso: raising capital y M&amp;A</h2>
+<p class="tag">Syllabus: capítulos 20 y 29, caso Spotify, clase del 8 de dic. Aún no hay slides en Canvas: confirma en el repaso si entra.</p>
+<h3>Raising capital (capítulo 20)</h3>
+<ul>
+<li><b>Venture capital</b> en las primeras etapas → <b>IPO</b> (primera venta pública de acciones) → <b>seasoned equity offering</b> (SEO, emisiones posteriores).</li>
+<li>El <b>underwriter</b> (banco de inversión) asesora, fija el precio y vende. <b>Firm commitment</b>: el banco compra toda la emisión y asume el riesgo. <b>Best efforts</b>: el banco solo intenta venderla.</li>
+<li><b>Underpricing</b> de las IPO: de media, el precio sube mucho el primer día; es un coste para la empresa ("dinero dejado sobre la mesa").</li>
+<li>Al anunciar un SEO, el precio de la acción <b>cae</b>: la dirección emite cuando cree que la acción está sobrevalorada (señal).</li>
+<li>Costes de emitir: el spread del underwriter, costes directos, underpricing y efectos del anuncio.</li>
+<li><b>Direct listing</b> (Spotify, 2018): cotiza sin emitir acciones nuevas ni contratar underwriter; los accionistas existentes venden directamente. Ahorra comisiones y underpricing, pero no levanta capital nuevo.</li>
+<li><b>Rights offering</b>: se ofrecen las acciones nuevas primero a los accionistas actuales.</li>
+</ul>
+<h3>M&amp;A (capítulo 29)</h3>
+<ul>
+<li>Formas: <b>merger</b> (fusión), <b>consolidation</b> (nueva entidad), compra de acciones (tender offer) y compra de activos. Tipos: horizontal, vertical y conglomerado.</li>
+<li><b>Sinergia</b> = V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>). Fuentes: más ingresos, menos costes (economías de escala), ventajas fiscales y menor coste de capital.</li>
+<li>NPV de la adquisición para el comprador = Sinergia − Prima pagada = V<sub>B</sub> + Sinergia − Precio pagado.</li>
+<li>Pago en efectivo (el vendedor no comparte riesgo) o en acciones (comparte las ganancias y los riesgos de la sinergia).</li>
+<li>Defensas ante adquisiciones: poison pill, golden parachute, white knight.</li>
+<li>Diversificar por sí solo NO crea valor (el accionista puede diversificar por su cuenta).</li>
+</ul>
+</section>
+
+<!-- ============ MIDTERM ============ -->
+<section class="topic" id="mid">
+<h2>El midterm: así pregunta el profesor</h2>
+<p class="tag">27 oct · 100 pts · media 91,3% · El final probablemente siga el mismo estilo</p>
+<div class="scroll"><table>
+<thead><tr><th>Pregunta</th><th>Tema</th><th class="n">Pts</th><th>Respuesta</th></tr></thead>
+<tbody>
+<tr><td>1 Unusual Motors</td><td>NPV de flujos irregulares; PV de una anualidad sin Excel</td><td class="n">16</td><td>NPV = −3.948.218 → no invertir; PV anualidad = 11.150.912 → sí invertir</td></tr>
+<tr><td>2 Northeast/Southwest</td><td>IRR (independientes) y payback ≤ 3 años</td><td class="n">16</td><td>Las dos por IRR; solo Southwest por payback</td></tr>
+<tr><td>3 Cubic Corp</td><td>EFN con percentage of sales</td><td class="n">16</td><td>EFN = 950.000</td></tr>
+<tr><td>4 Crocodile/Alligator</td><td>E(R), varianza, cartera 70/30</td><td class="n">16</td><td>10%, 0,0296; 11,7%, 0,0039; cartera 11,19%</td></tr>
+<tr><td>5 Gordon Gases</td><td>Árbol de decisión sin Excel</td><td class="n">16</td><td>NPV(invertir) = 1,16M &lt; 3M → vender ya</td></tr>
+<tr><td>6 Aurum</td><td>NI, OCF y NPV de un proyecto</td><td class="n">20</td><td>NI 296.250; OCF 421.250; NPV 1.092.618</td></tr>
+</tbody></table></div>
+<p><b>Patrón:</b> casi todo es cálculo, con una frase de "¿deberías…? ¿por qué?" al final. Escribe <b>siempre</b> la fórmula, sustituye los números y termina con una decisión justificada ("NPV &gt; 0, por tanto…"). Algunas partes dicen "NO puedes usar Excel": ahí hay que saber las fórmulas de anualidad y de árbol a mano.</p>
+</section>
+
+<!-- ============ PRÁCTICA ============ -->
+<section class="topic" id="prac">
+<h2>Problemas de práctica para el final (con solución)</h2>
+<p class="tag">Problemas nuevos, al estilo del profesor, centrados en la materia posterior al midterm. Intenta cada uno antes de abrir la solución.</p>
+
+<details><summary>P1 · CAPM y WACC</summary>
+<p>R<sub>F</sub> = 4%, MRP = 6,5%, β = 1,2. La deuda tiene una YTM del 6%, t = 21%. Equity a mercado 600M, deuda 400M. ¿R<sub>S</sub> y WACC?</p>
+<p><b>Solución:</b> R<sub>S</sub> = 4 + 1,2 × 6,5 = <b>11,8%</b>. Pesos: E = 60%, D = 40%. WACC = 0,6 × 11,8 + 0,4 × 6 × 0,79 = 7,08 + 1,90 = <b>8,98%</b></p></details>
+
+<details><summary>P2 · Apalancar una beta (con impuestos)</summary>
+<p>β<sub>U</sub> = 0,9; la empresa pasa a D/E = 0,5; t = 21%; R<sub>F</sub> = 4%; MRP = 6%. ¿Nueva beta y coste del equity?</p>
+<p><b>Solución:</b> β<sub>L</sub> = 0,9[1 + 0,79 × 0,5] = <b>1,256</b> → R<sub>S</sub> = 4 + 1,256 × 6 = <b>11,53%</b></p></details>
+
+<details><summary>P3 · Desapalancar la beta de una comparable</summary>
+<p>Una empresa comparable tiene β<sub>E</sub> = 1,4 y D/E = 0,75; t = 21%. ¿Cuál es la asset beta para valorar una empresa privada del mismo sector?</p>
+<p><b>Solución:</b> β<sub>A</sub> = 1,4 / (1 + 0,79 × 0,75) = 1,4 / 1,5925 = <b>0,879</b>. Luego se vuelve a apalancar con la estructura de capital de la empresa objetivo.</p></details>
+
+<details><summary>P4 · M&amp;M Proposición II sin impuestos</summary>
+<p>R<sub>0</sub> = 12%, R<sub>B</sub> = 6%, B/S = 0,5. ¿R<sub>S</sub> y WACC?</p>
+<p><b>Solución:</b> R<sub>S</sub> = 12 + 0,5(12 − 6) = <b>15%</b>. WACC = (1/3)(6) + (2/3)(15) = <b>12% = R<sub>0</sub></b>, como dice M&amp;M.</p></details>
+
+<details><summary>P5 · M&amp;M con impuestos</summary>
+<p>EBIT perpetuo de 1.000.000, t = 21%, R<sub>0</sub> = 12%. La empresa emite 2M de deuda perpetua al 6% y recompra acciones. Calcula V<sub>U</sub>, V<sub>L</sub>, S, R<sub>S</sub> y la WACC.</p>
+<p><b>Solución:</b> V<sub>U</sub> = 790.000/0,12 = <b>6.583.333</b>. V<sub>L</sub> = 6.583.333 + 0,21 × 2M = <b>7.003.333</b>. S = 7.003.333 − 2.000.000 = <b>5.003.333</b>. R<sub>S</sub> = 12 + (2/5,0033)(0,79)(12 − 6) = <b>13,89%</b>. WACC = (2/7,0033)(6)(0,79) + (5,0033/7,0033)(13,89) = <b>11,28%</b>. Comprobación: 790.000/7.003.333 = 11,28% ✓</p></details>
+
+<details><summary>P6 · Recompra financiada con deuda (estilo Chipotle)</summary>
+<p>10M acciones a 50 (equity 500M), sin deuda, t = 25%. Emite 100M de deuda para recomprar acciones. ¿Nuevo precio, acciones recompradas y acciones que quedan?</p>
+<p><b>Solución:</b> tax shield = 0,25 × 100 = 25M. Precio = (500 + 25)/10 = <b>52,50</b>. Recompra 100/52,5 = <b>1,905M acciones</b>; quedan <b>8,095M</b>. Comprobación: equity = 525 − 100 = 425 → 425/8,095 = 52,50 ✓</p></details>
+
+<details><summary>P7 · EBIT de indiferencia</summary>
+<p>Plan A: sin deuda, 400 acciones. Plan B: 8.000 de deuda al 8% y 240 acciones. Sin impuestos. ¿Con qué EBIT da igual el EPS?</p>
+<p><b>Solución:</b> EBIT/400 = (EBIT − 640)/240 → 240 EBIT = 400 EBIT − 256.000 → <b>EBIT = 1.600</b> (EPS = 4). Por encima de 1.600 el plan con deuda da más EPS.</p></details>
+
+<details><summary>P8 · Homemade dividend</summary>
+<p>Acción a 60, dividendo de 3. Tienes 100 acciones y quieres 500 en efectivo. ¿Qué haces?</p>
+<p><b>Solución:</b> precio ex-dividendo = 57. El dividendo da 300; faltan 200 → vender 200/57 = <b>3,51 acciones</b>. Tu riqueza sigue siendo 6.000.</p></details>
+
+<details><summary>P9 · Dividendo frente a recompra</summary>
+<p>Caja 200.000, otros activos 800.000, 50.000 acciones. Se reparten 100.000. ¿Precio con dividendo y con recompra?</p>
+<p><b>Solución:</b> precio inicial = 20. Dividendo de 2 → precio 900.000/50.000 = <b>18</b> (+2 en efectivo). Recompra de 5.000 acciones a 20 → 900.000/45.000 = <b>20</b>.</p></details>
+
+<details><summary>P10 · Múltiplos</summary>
+<p>EBITDA objetivo 50M, EV/EBITDA de comparables 8×, deuda 120M, caja 20M, 10M acciones. Otra forma: P/E de comparables 15× y EPS de 2,40.</p>
+<p><b>Solución:</b> EV = 400M → equity = 400 − 120 + 20 = 300M → <b>30 por acción</b>. Por P/E: 15 × 2,40 = <b>36</b>. Diferencias así son normales; justifica cuál usarías (el EV/EBITDA se ve menos afectado por el apalancamiento).</p></details>
+
+<details><summary>P11 · DCF con terminal value</summary>
+<p>FCF de 10, 12 y 14 en los años 1 a 3; luego crece un 3% para siempre. WACC 9%, deuda 50, 5 acciones. ¿Precio por acción?</p>
+<p><b>Solución:</b> TV<sub>3</sub> = 14 × 1,03 / 0,06 = <b>240,33</b>. PV = 10/1,09 + 12/1,09² + (14 + 240,33)/1,09³ = <b>215,67</b>. Equity = 165,67 → <b>33,13 por acción</b></p></details>
+
+<details><summary>P12 · Proyecto completo (repaso de la primera mitad)</summary>
+<p>Equipo 500.000, SL 5 años, salvage 100.000, NWC 50.000 (se recupera al final), ventas 400.000 al año, costes 150.000, t = 21%, r = 10%. ¿Flujos, NPV e IRR?</p>
+<p><b>Solución:</b> Dep = 100.000 → OCF = 250.000 × 0,79 + 100.000 × 0,21 = <b>218.500</b>. Año 0: −550.000. Años 1 a 4: 218.500. Año 5: 218.500 + 79.000 (salvage después de impuestos) + 50.000 = 347.500. <b>NPV = 358.386</b>; IRR ≈ 31,5% → aceptar.</p></details>
+
+<h3>Preguntas tipo test (teoría)</h3>
+<details><summary>Ver 14 preguntas con respuesta</summary>
+<ol>
+<li>Según M&amp;M sin impuestos, al aumentar la deuda la WACC… <b>no cambia</b> (el equity se encarece y compensa).</li>
+<li>Según M&amp;M con impuestos, el valor de la empresa apalancada es… <b>V<sub>U</sub> + T<sub>C</sub>B</b>.</li>
+<li>La teoría que dice que las empresas rentables usan menos deuda es… <b>pecking order</b>.</li>
+<li>La deuda óptima B* resulta del equilibrio entre… <b>tax shield y costes de financial distress</b> (trade-off).</li>
+<li>¿Qué riesgo elimina la diversificación? <b>El no sistemático</b>. ¿Qué mide la beta? <b>El sistemático</b>.</li>
+<li>¿Qué pesos se usan en la WACC? <b>Valores de mercado</b>.</li>
+<li>¿Coste de la deuda para la WACC? <b>La YTM × (1 − t)</b>, no el cupón.</li>
+<li>Un proyecto con riesgo distinto al de la empresa se descuenta con… <b>la tasa correspondiente a su propio riesgo (su beta)</b>.</li>
+<li>El precio cae en el <b>ex-dividend date</b> aproximadamente lo que vale el dividendo.</li>
+<li>Un 2-for-1 split equivale a… <b>un stock dividend del 100%</b>.</li>
+<li>¿Por qué el anuncio de un aumento del dividendo sube el precio? <b>Information content / signaling</b>.</li>
+<li>¿Se incluyen los sunk costs en un proyecto? <b>No</b>. ¿Los opportunity costs y la erosión? <b>Sí</b>.</li>
+<li>Al evaluar proyectos mutuamente excluyentes de distinto tamaño, decide por… <b>NPV</b>.</li>
+<li>La accionista de una empresa en apuros acepta un proyecto muy arriesgado con NPV negativo porque… <b>transfiere valor de los bonistas a ella</b> (selfish strategy 1).</li>
+</ol>
+</details>
+</section>
+
+<!-- ============ EXCEL ============ -->
+<section class="topic" id="excel">
+<h2>Excel y calculadora: las funciones que necesitas</h2>
+<div class="scroll"><table>
+<thead><tr><th>Para</th><th>Excel</th><th>Ojo</th></tr></thead>
+<tbody>
+<tr><td>NPV</td><td><code>=NPV(r, CF1:CFn) + CF0</code></td><td>NPV empieza en el año 1: el CF0 (negativo) se suma <b>fuera</b> de la función</td></tr>
+<tr><td>IRR</td><td><code>=IRR(CF0:CFn)</code></td><td>Aquí SÍ entra el CF0. Muestra al menos 2 decimales</td></tr>
+<tr><td>PV de una anualidad</td><td><code>=PV(r, n, -C)</code></td><td>El signo negativo da un resultado positivo</td></tr>
+<tr><td>Pago o EAC</td><td><code>=PMT(r, n, -PV)</code></td><td>EAC = PMT del NPV de los costes</td></tr>
+<tr><td>Valor futuro</td><td><code>=FV(r, n, 0, -PV)</code></td><td></td></tr>
+<tr><td>Tasa · Periodos</td><td><code>=RATE(n, , -PV, FV)</code> · <code>=NPER(r, , -PV, FV)</code></td><td></td></tr>
+<tr><td>YTM de un bono</td><td><code>=YIELD(liquidación, vencimiento, cupón, precio, 100, 2)</code></td><td>Así sacó el profesor el 7,17% de Nike</td></tr>
+<tr><td>E(R) · Varianza</td><td><code>=SUMPRODUCT(p, R)</code> · <code>=SUMPRODUCT(p, (R-E)^2)</code></td><td>Con probabilidades</td></tr>
+</tbody></table></div>
+<p class="note">En el midterm, cada problema hecho en Excel iba en su propia hoja y se subía un solo archivo a Canvas. Lleva descargados los Excel de clase (clases 3, 5, 6, 7, 11, 15, 17 y 18, 19, y los de soluciones del midterm), por si vuelven a permitir Excel.</p>
+</section>
+
+<p class="note">Fuentes: slides de las clases 1 a 20, Excel de clase, midterm y práctica con soluciones, anuncios y syllabus de FINA3301 (Canvas, otoño de 2026). Todos los números se han recalculado. Los problemas P1 a P12 son nuevos, creados para practicar.</p>
+</div>
+</main>
+</body>
+</html>
