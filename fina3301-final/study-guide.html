@@ -101,7 +101,7 @@ li{margin:3px 0}
 </header>
 
 <nav class="nav" aria-label="Sections">
-<a href="#plan"><b>Start here</b></a><a href="#t1">1 Intro</a><a href="#t2">2 Statements &amp; CF</a><a href="#t3">3 Ratios &amp; EFN</a><a href="#t4">4 TVM</a><a href="#t5">5 NPV &amp; IRR</a><a href="#t6">6 Project CFs</a><a href="#t7">7 Sensitivity &amp; options</a><a href="#t8">8 Risk &amp; portfolios</a><a href="#t9">9 CAPM &amp; beta</a><a href="#t10">10 WACC &amp; Nike</a><a href="#t11">11 M&amp;M</a><a href="#t12">12 Distress &amp; Chipotle</a><a href="#t13">13 Valuation</a><a href="#t14">14 Dividends</a><a href="#t15">15 Just in case</a><a href="#mid">Midterm</a><a href="#prac">Practice</a><a href="#excel">Excel</a>
+<a href="#plan"><b>Start here</b></a><a href="#t1">1 Intro</a><a href="#t2">2 Statements &amp; CF</a><a href="#t3">3 Ratios &amp; EFN</a><a href="#t4">4 TVM</a><a href="#t5">5 NPV &amp; IRR</a><a href="#t6">6 Project CFs</a><a href="#t7">7 Sensitivity &amp; options</a><a href="#t8">8 Risk &amp; portfolios</a><a href="#t9">9 CAPM &amp; beta</a><a href="#t10">10 WACC &amp; Nike</a><a href="#t11">11 M&amp;M</a><a href="#t12">12 Distress &amp; Chipotle</a><a href="#t13">13 Valuation</a><a href="#t14">14 Dividends</a><a href="#t15">15 Raising capital</a><a href="#mid">Midterm</a><a href="#prac">Practice</a><a href="#excel">Excel</a>
 </nav>
 
 <main class="band">
@@ -111,7 +111,7 @@ li{margin:3px 0}
 <h2>Before you start: 3 important notes</h2>
 <ol>
 <li><b>Allowed notes.</b> For the midterm the professor said you could bring printed slides and your own class notes, but <i>"nothing that wasn't used in class"</i>, and the syllabus bans AI during assessments. Safest option: use this guide to study and <b>handwrite</b> the formula sheet in your own words. Copying it out also helps you memorize. If you want to bring it printed, ask the professor first whether that's allowed.</li>
-<li><b>What's missing.</b> The syllabus lists M&amp;A for Dec 8 and the final review for Dec 10. Those slides weren't on Canvas when this guide was made. If the professor said at the review what's on the exam or whether Excel is allowed, trust that over this guide. Topic 15 gives you the basics just in case.</li>
+<li><b>What's missing.</b> Lecture 21 (Dec 8) turned out to be raising capital, now covered in Topic 15. M&amp;A was not in the slides. If the professor said at the review what's on the exam or whether Excel is allowed, trust that over this guide. </li>
 <li><b>Short on time?</b> Skip ratios, DuPont, EFN and the cash-flow identity in depth: their formulas are on the cheat sheet, so you can look them up if they appear.</li>
 </ol>
 <h3>Cram plan: Sunday 4:45 pm → exam Monday 3:00 pm</h3>
@@ -125,7 +125,7 @@ li{margin:3px 0}
 <div><b>Sun 11:00–11:45 · Cheat sheet</b>Copy the cheat sheet <b>by hand</b>, box by box. Add a post-it tab to your notes for each topic.<label><input type="checkbox"> Done</label></div>
 <div><b>Sun 12:00 · Sleep</b>Non-negotiable. Sleep is worth more than one extra topic.</div>
 <div><b>Mon 8:30–10:00 · Block 5: Projects + decision trees</b>Read <a href="#t6">Topic 6</a> and <a href="#t7">Topic 7</a>. Redo midterm Q5 and Q6 and <a href="#prac">P12</a>.<label><input type="checkbox"> Done</label></div>
-<div><b>Mon 10:00–11:30 · Block 6: Theory + multiple choice</b>Skim <a href="#t1">Topics 1–3</a> (read only the formula boxes and Trap boxes). Do the <a href="#prac">14 multiple-choice questions</a>.<label><input type="checkbox"> Done</label></div>
+<div><b>Mon 10:00–11:30 · Block 6: Theory + multiple choice</b>Skim <a href="#t1">Topics 1–3</a> (read only the formula boxes and Trap boxes). Read <a href="#t15">Topic 15</a> (raising capital, Lecture 21) and do its quick check. Do the <a href="#prac">14 multiple-choice questions</a>.<label><input type="checkbox"> Done</label></div>
 <div><b>Mon 11:30–1:30 · Fix + lunch</b>Redo anything you got wrong. Eat. Then reread every red <b>Trap</b> box.<label><input type="checkbox"> Done</label></div>
 <div><b>Mon 1:30 · Stop studying</b>Pack: calculator (check battery), notes with tabs, handwritten cheat sheet.</div>
 <div><b>Mon 3:00 · Exam</b>You've got this.</div>
@@ -571,27 +571,136 @@ Repurchase of 10,000 shares at $10: $900,000 / 90,000 = <b>price $10</b>. Shareh
 
 <!-- ============ T15 ============ -->
 <section class="topic" id="t15">
-<h2>15. Just in case: raising capital and M&amp;A</h2>
-<p class="tag">Syllabus: chapters 20 and 29, Spotify case, Dec 8 lecture. No slides on Canvas yet: confirm at the review session whether it's on the exam.</p>
-<h3>Raising capital (chapter 20)</h3>
+<h2>15. Raising capital: VC, IPOs and new issues</h2>
+<p class="tag">Lecture 21 (Dec 8) · Chapter 20 · Mostly theory: expect multiple choice and "explain why" questions</p>
+<p><b>Idea:</b> how a firm gets money at each stage of its life, from the founder's savings to selling stock and bonds to the public.</p>
+
+<h3>Early-stage financing and venture capital</h3>
 <ul>
-<li><b>Venture capital</b> in the early stages → <b>IPO</b> (first public sale of stock) → <b>seasoned equity offering</b> (SEO, later issues).</li>
-<li>The <b>underwriter</b> (investment bank) advises, prices and sells the issue. <b>Firm commitment</b>: the bank buys the whole issue and bears the risk. <b>Best efforts</b>: the bank only tries to sell it.</li>
-<li>IPO <b>underpricing</b>: on average the price jumps on the first day; it's a cost to the firm ("money left on the table").</li>
-<li>When an SEO is announced, the stock price <b>falls</b>: managers issue when they think the stock is overvalued (signal).</li>
-<li>Issue costs: the underwriter's spread, direct costs, underpricing and announcement effects.</li>
-<li><b>Direct listing</b> (Spotify, 2018): the firm lists without issuing new shares or hiring an underwriter; existing shareholders sell directly. Saves fees and underpricing, but raises no new capital.</li>
-<li><b>Rights offering</b>: new shares are offered to existing shareholders first.</li>
+<li><b>Entrepreneurs</b> bear most of the risk and reap most of the reward.</li>
+<li><b>Venture capitalists (VCs)</b> are financial intermediaries, usually <b>limited partnerships</b>. They take an <b>active role</b>: overseeing, advising and monitoring the companies they invest in. They <b>don't want to own the investment forever</b>: they plan an exit (IPO or sale).</li>
+<li>VC funds work much like a mutual fund: they pool money from investors.</li>
+<li>Realities of VC: access is <b>very limited</b>, VCs are <b>specialized</b>, and VC is <b>expensive</b> (they demand a big ownership share).</li>
 </ul>
-<h3>M&amp;A (chapter 29)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Company stage</th><th>Investment stage</th><th>Cash flow</th></tr></thead>
+<tbody>
+<tr><td>Idea / startup</td><td>Seed / angel</td><td>Negative and falling (concept → product development)</td></tr>
+<tr><td>Development</td><td>Early-stage VC</td><td>Still negative but recovering (operational rollout)</td></tr>
+<tr><td>Growth</td><td>Late-stage VC</td><td>Turns positive (growth → expansion)</td></tr>
+<tr><td>Maturity</td><td>Exit</td><td>Positive and growing</td></tr>
+</tbody></table></div>
+
+<h3>The public issue: the 5 steps</h3>
+<ol>
+<li>Management gets <b>approval from the board</b>.</li>
+<li>The firm prepares and <b>files a registration statement with the SEC</b>.</li>
+<li>The SEC studies it during the <b>waiting period</b>.</li>
+<li>On the <b>effective date</b>, the price is set and selling starts.</li>
+<li><b>Tombstone</b> ads (simple announcements listing the issue and the underwriters) are used during and after the waiting period.</li>
+</ol>
+
+<h3>Two kinds of public issue</h3>
 <ul>
-<li>Forms: <b>merger</b>, <b>consolidation</b> (a new entity), acquisition of stock (tender offer) and acquisition of assets. Types: horizontal, vertical and conglomerate.</li>
-<li><b>Synergy</b> = V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>). Sources: revenue enhancement, cost reductions (economies of scale), tax gains and lower cost of capital.</li>
-<li>NPV of the acquisition to the buyer = Synergy − Premium paid = V<sub>B</sub> + Synergy − Price paid.</li>
-<li>Pay in cash (the seller doesn't share the risk) or in stock (the seller shares the gains and risks of the synergy).</li>
-<li>Takeover defenses: poison pill, golden parachute, white knight.</li>
-<li>Diversification alone does NOT create value (shareholders can diversify on their own).</li>
+<li><b>General cash offer</b>: sold to all interested investors. <b>Almost all debt</b> is sold this way.</li>
+<li><b>Rights offer</b>: sold to <b>existing shareholders</b> first.</li>
 </ul>
+
+<h3>Methods of issuing new securities (applies to debt too)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Type</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">Public, traditional negotiated cash offer</td><td><b>Firm commitment</b></td><td>The investment bank <b>buys</b> the whole issue and resells it at a higher price.</td></tr>
+<tr><td><b>Best efforts</b></td><td>The bank sells as many shares as it can at the agreed price. No guarantee of how much cash is raised.</td></tr>
+<tr><td><b>Dutch auction</b></td><td>Shares are auctioned to find the highest price that sells them all.</td></tr>
+<tr><td rowspan="2">Privileged subscription</td><td><b>Direct rights offer</b></td><td>New stock offered directly to existing shareholders.</td></tr>
+<tr><td><b>Standby rights offer</b></td><td>Same, but the underwriters <b>guarantee</b> the net proceeds.</td></tr>
+<tr><td rowspan="2">Public, nontraditional cash offer</td><td><b>Shelf</b></td><td>Qualifying firms register all the shares they expect to sell over <b>two years</b> and sell them when needed.</td></tr>
+<tr><td><b>Competitive firm cash offer</b></td><td>The underwriting contract is awarded by public auction instead of negotiation.</td></tr>
+<tr><td>Private</td><td><b>Direct placement</b></td><td>Sold directly to a buyer, who usually could not resell for at least two years.</td></tr>
+</tbody></table></div>
+
+<h3>The 3 ways to issue for cash: who bears the risk?</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Firm commitment</th><th>Best efforts</th><th>Dutch auction</th></tr></thead>
+<tbody>
+<tr><td>How it works</td><td>Firm sells the <b>entire issue to the underwriting syndicate</b>, which resells it to the public</td><td>Underwriter tries its "best effort" to sell at the offer price and earns a fee per share sold</td><td>Investors bid (number of shares + price). <b>Everyone pays the same price</b>: the highest price at which all shares sell</td></tr>
+<tr><td>Who bears the risk</td><td><b>The underwriter</b> (syndicate)</td><td><b>The company</b>: if there isn't enough interest, the offer is pulled; the firm gets no capital but has already paid flotation costs</td><td>Set by bidders</td></tr>
+<tr><td>How the bank earns</td><td>The <b>spread</b> (price to the public − price paid to the firm)</td><td>Fees</td><td>Fees</td></tr>
+<tr><td>Notes</td><td><b>Most common</b> in the US</td><td>Less common than it used to be</td><td>The <b>only</b> way the US Treasury sells its bills, notes and bonds. Incentive to bid high, but you'll probably pay less than you bid</td></tr>
+</tbody></table></div>
+<p>The underwriter is chosen in one of two ways: <b>competitive</b> or <b>negotiated</b>. Negotiated is the usual one.</p>
+
+<h3>Investment banks (underwriters)</h3>
+<ul>
+<li>Help choose the <b>type of security, the method of sale and the offering price</b>.</li>
+<li><b>Sell</b> the securities, usually through a <b>syndicate</b> (a group of banks) to spread the risk, and get paid through the <b>spread</b>.</li>
+<li><b>Stabilize</b> the IPO price in the aftermarket.</li>
+</ul>
+
+<h3>Issuing without an underwriter</h3>
+<ul>
+<li><b>Direct listing</b>: the firm works directly with the exchange (Spotify, 2018). No underwriter fees and no underpricing.</li>
+<li><b>SPACs</b> (special-purpose acquisition companies): raise funds to buy a firm within a set time frame. <b>Cheaper and faster</b> than a traditional IPO.</li>
+<li><b>Dual-class stock IPOs</b>: different share classes with <b>unequal voting rights</b> (founders keep control).</li>
+</ul>
+
+<h3>Why the stock price FALLS when new equity is announced</h3>
+<ol>
+<li><b>Managerial information</b>: managers are insiders. If they sell new stock, maybe they think it's <b>overpriced</b>.</li>
+<li><b>Debt capacity</b>: the market may infer the firm is issuing equity to reduce debt because of <b>financial distress</b>.</li>
+<li><b>Issue costs</b>.</li>
+</ol>
+<div class="trap">This links to Topic 12 (pecking order): firms prefer internal funds, then debt, and equity last, because issuing equity sends a bad signal.</div>
+
+<h3>Rights offerings</h3>
+<ul>
+<li>If the firm's articles of incorporation contain a <b>preemptive right</b>, the firm must offer any new common stock <b>first to existing shareholders</b>. This lets them keep their percentage ownership.</li>
+<li>Management decides: the <b>exercise price</b> (what shareholders pay per new share) and <b>how many rights are needed to buy one new share</b>.</li>
+<li>Rights <b>have value</b>: shareholders can <b>exercise</b> them or <b>sell</b> them.</li>
+</ul>
+<div class="ex"><b>Rights arithmetic (textbook formulas, in case):</b> number of new shares = funds to raise ÷ subscription price; rights needed per new share = old shares ÷ new shares. Example: 1,000,000 shares at $20, raise $2,000,000 at $10 → 200,000 new shares → 5 rights per new share. Ex-rights price = (5 × 20 + 10) ÷ 6 = <b>$18.33</b>; value of one right = 20 − 18.33 = <b>$1.67</b>. A shareholder who exercises or sells the rights loses nothing.</div>
+
+<h3>Dilution: 4 kinds of loss for existing shareholders</h3>
+<div class="scroll"><table>
+<thead><tr><th>Kind</th><th>When it happens</th></tr></thead>
+<tbody>
+<tr><td><b>Percentage ownership</b></td><td>Shares are sold to the general public <b>without</b> a rights offering</td></tr>
+<tr><td><b>Stock price (market value)</b></td><td>The firm takes <b>negative-NPV</b> projects</td></tr>
+<tr><td><b>Book value</b></td><td>New shares are issued when the <b>market-to-book ratio is below 1</b></td></tr>
+<tr><td><b>EPS</b></td><td>EPS can fall even with <b>positive-NPV</b> projects, at least in the short run</td></tr>
+</tbody></table></div>
+<div class="trap">Only the stock-price kind actually destroys value. A drop in book value or EPS is NOT a loss in market value if the project has NPV &gt; 0.</div>
+
+<h3>Issuing long-term debt</h3>
+<ul>
+<li>A public issue follows the same process as stock.</li>
+<li><b>Term loans</b>: direct business loans from commercial banks, insurance companies and others, with maturities of <b>1 to 5 years</b>.</li>
+<li><b>Private placements</b>: like term loans but with <b>longer maturities</b>. Life insurance companies and pension funds dominate this market; commercial banks dominate term loans.</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>Direct private financing vs. a public bond issue</th></tr></thead>
+<tbody>
+<tr><td>✅ Avoids the cost of SEC registration</td></tr>
+<tr><td>✅ Easier to renegotiate in default (one lender instead of hundreds of bondholders)</td></tr>
+<tr><td>✅ Lower distribution costs; easier to negotiate</td></tr>
+<tr><td>❌ More restrictive covenants and higher interest rates</td></tr>
+</tbody></table></div>
+
+<h3>Quick check (answers below each)</h3>
+<ol>
+<li>In which method does the <b>company</b> bear the risk that the issue doesn't sell? → <b>Best efforts.</b></li>
+<li>Which method is most common in the US? → <b>Firm commitment.</b></li>
+<li>In a Dutch auction, what price does everyone pay? → The <b>highest price at which all shares are sold</b> (the clearing price).</li>
+<li>How does the underwriter earn money in a firm commitment? → The <b>spread</b>.</li>
+<li>Give 3 reasons the stock price drops when new equity is announced. → <b>Managerial information (overpriced), debt capacity/distress, issue costs.</b></li>
+<li>A firm with market-to-book of 0.8 issues stock. Which dilution? → <b>Book value.</b></li>
+<li>What lets shareholders keep their % ownership? → A <b>preemptive right</b> / rights offer.</li>
+<li>Two advantages of a private placement over a public bond issue? → <b>No SEC registration cost; easier to renegotiate</b> (also lower distribution cost).</li>
+</ol>
+
+<h3>M&amp;A (chapter 29): only if the professor mentions it</h3>
+<p>It wasn't in the Lecture 21 slides. Basics just in case: <b>Synergy</b> = V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>); NPV to the buyer = Synergy − Premium paid. Diversification alone does NOT create value.</p>
 </section>
 
 <!-- ============ MIDTERM ============ -->
