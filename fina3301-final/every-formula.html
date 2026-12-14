@@ -1,0 +1,275 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>FINA3301 Every Formula</title><style>@page{size:Letter;margin:0.45in}
+body{font-family:Helvetica,Arial,sans-serif;color:#1d1b19;font-size:10.5pt;line-height:1.45;margin:0}
+h1{font-size:24pt;margin:0}.kick{color:#c8371e;font-weight:700;text-transform:uppercase;font-size:9pt;letter-spacing:.06em;margin:0}
+h2{color:#fff;background:#c8371e;font-size:13pt;padding:5px 10px;margin:14px 0 8px;break-after:avoid}
+h3{font-size:11.5pt;margin:0 0 4px}
+.c{border:1px solid #d6d2cc;border-radius:6px;padding:8px 10px;margin:0 0 9px;break-inside:avoid}
+.eq{background:#f3f1ee;border-left:4px solid #c8371e;padding:5px 9px;margin:4px 0 6px;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:4px 0;font-size:10pt}
+th{background:#1d1b19;color:#fff;text-align:left;padding:3px 6px;font-weight:600}
+td{border-bottom:1px solid #e3dfd9;padding:3px 6px;vertical-align:top}
+tr:nth-child(odd) td{background:#faf9f7}
+.t{background:#fff6d9;padding:4px 8px;margin:5px 0 0;font-size:9.8pt}
+.t::before{content:"⚠ ";}
+ul{margin:0;padding-left:18px}
+</style></head><body><p class="kick">FINA3301 · Final · Monday Dec 14</p><h1>Every formula, every way they can ask it</h1><p>For each formula: what they give you, what they ask, and how to rearrange. ⚠ boxes are the classic traps.</p><section><h2>1 · Time value of money</h2>
+<div class="c"><h3>Single sum</h3><p class="eq">FV = PV(1 + r)<sup>n</sup></p>
+<table><tr><th>They give you → they ask for</th><th>Use</th></tr>
+<tr><td>PV, r, n → FV</td><td>FV = PV(1 + r)<sup>n</sup></td></tr>
+<tr><td>FV, r, n → PV</td><td>PV = FV/(1 + r)<sup>n</sup></td></tr>
+<tr><td>PV, FV, n → rate</td><td>r = (FV/PV)<sup>1/n</sup> − 1</td></tr>
+<tr><td>PV, FV, r → years</td><td>n = ln(FV/PV)/ln(1 + r)</td></tr>
+<tr><td>Several uneven cash flows → PV</td><td>PV = Σ CF<sub>t</sub>/(1 + r)<sup>t</sup> (discount each one separately)</td></tr></table></div>
+
+<div class="c"><h3>Annuity (same payment C every period, first one at the end of period 1)</h3>
+<p class="eq">PV = C × [1 − 1/(1 + r)<sup>n</sup>]/r &nbsp;&nbsp;·&nbsp;&nbsp; FV = C × [(1 + r)<sup>n</sup> − 1]/r</p>
+<table><tr><th>They ask for</th><th>Use</th></tr>
+<tr><td>Value today of the payments</td><td>PV formula above</td></tr>
+<tr><td>Payment (loan payment, savings needed)</td><td>C = PV × r/[1 − 1/(1 + r)<sup>n</sup>] or C = FV × r/[(1 + r)<sup>n</sup> − 1]</td></tr>
+<tr><td>Number of payments</td><td>n = −ln(1 − PV·r/C)/ln(1 + r)</td></tr>
+<tr><td>Rate</td><td>Trial and error or calculator (Excel: RATE)</td></tr>
+<tr><td><b>Annuity due</b> (first payment today)</td><td>Ordinary annuity value × (1 + r)</td></tr>
+<tr><td><b>Delayed annuity</b> (first payment at year k)</td><td>PV annuity gives value at year k − 1; then ÷ (1 + r)<sup>k−1</sup></td></tr>
+<tr><td>"Without Excel" (midterm Q1 style)</td><td>Write the PV-of-annuity formula with numbers and solve by hand</td></tr></table></div>
+
+<div class="c"><h3>Perpetuities</h3>
+<p class="eq">PV = C/r &nbsp;·&nbsp; Growing: PV = C<sub>1</sub>/(r − g) &nbsp;·&nbsp; Growing annuity: PV = C<sub>1</sub>/(r − g) × [1 − ((1 + g)/(1 + r))<sup>n</sup>]</p>
+<table><tr><th>They ask for</th><th>Use</th></tr>
+<tr><td>Rate implied by a perpetuity</td><td>r = C/PV, or with growth r = C<sub>1</sub>/PV + g</td></tr>
+<tr><td>Growth implied</td><td>g = r − C<sub>1</sub>/PV</td></tr>
+<tr><td>"Forever" in an annuity question</td><td>Perpetuity: C/r (the annuity value approaches it as n grows)</td></tr></table>
+<p class="t">Trap: C<sub>1</sub> is NEXT year's cash flow. If they give the one just paid: C<sub>1</sub> = C<sub>0</sub>(1 + g).</p></div>
+
+<div class="c"><h3>Interest rates</h3>
+<p class="eq">EAR = (1 + APR/m)<sup>m</sup> − 1 &nbsp;·&nbsp; APR = m[(1 + EAR)<sup>1/m</sup> − 1] &nbsp;·&nbsp; Continuous: EAR = e<sup>APR</sup> − 1</p>
+<p>Monthly payments: use r = APR/12 and n = years × 12.</p></div>
+
+<div class="c"><h3>Bonds and stocks (cost of debt and equity come from these)</h3>
+<p class="eq">Bond price = C × [1 − 1/(1 + YTM)<sup>n</sup>]/YTM + F/(1 + YTM)<sup>n</sup></p>
+<p class="eq">Stock (constant growth): P<sub>0</sub> = D<sub>1</sub>/(R − g) &nbsp;·&nbsp; D<sub>1</sub> = D<sub>0</sub>(1 + g) &nbsp;·&nbsp; P<sub>t</sub> = D<sub>t+1</sub>/(R − g) &nbsp;·&nbsp; No growth: P = D/R</p>
+<table><tr><th>They ask for</th><th>Use</th></tr>
+<tr><td>Semiannual bond</td><td>Coupon C/2, rate YTM/2, periods 2n</td></tr>
+<tr><td>YTM from a price</td><td>Calculator / Excel YIELD or RATE (then × 2 if semiannual)</td></tr>
+<tr><td>Premium or discount?</td><td>Coupon rate &gt; YTM → premium (price &gt; par); &lt; → discount</td></tr>
+<tr><td>Required return on a stock</td><td>R = D<sub>1</sub>/P<sub>0</sub> + g = dividend yield + capital gains yield</td></tr>
+<tr><td>Price in year t</td><td>P<sub>t</sub> = D<sub>t+1</sub>/(R − g) = P<sub>0</sub>(1 + g)<sup>t</sup></td></tr></table></div>
+</section>
+
+<section><h2>2 · Financial statements and cash flow</h2>
+<div class="c"><h3>Income statement → net income</h3>
+<p class="eq">Sales − COGS − Depreciation = EBIT → − Interest = EBT → − Taxes (t × EBT) = Net income</p>
+<p>Addition to retained earnings = NI − Dividends.</p></div>
+<div class="c"><h3>Operating cash flow: 3 ways, same answer</h3>
+<table><tr><th>Method</th><th>Formula</th><th>When it's fastest</th></tr>
+<tr><td>Standard</td><td>OCF = EBIT + Dep − Taxes</td><td>You have a full income statement</td></tr>
+<tr><td>Bottom-up</td><td>OCF = NI + Dep (only if no interest)</td><td>Project with no financing</td></tr>
+<tr><td>Top-down</td><td>OCF = Sales − Costs − Taxes</td><td>You have sales and costs</td></tr>
+<tr><td><b>Tax shield</b></td><td>OCF = (Sales − Costs)(1 − t) + t × Dep</td><td><b>Projects: usually the quickest</b></td></tr></table>
+<p class="t">Trap: in the company version, taxes are on EBT (after interest), but interest is NOT subtracted in OCF. In a project, ignore interest completely.</p></div>
+<div class="c"><h3>Cash flow identity</h3>
+<p class="eq">CF(A) = CF(B) + CF(S)</p>
+<table><tr><th>Piece</th><th>Formula</th></tr>
+<tr><td>Cash flow from assets</td><td>CF(A) = OCF − Capital spending − ΔNWC</td></tr>
+<tr><td>Capital spending</td><td>Ending NFA − Beginning NFA + Depreciation</td></tr>
+<tr><td>Change in NWC</td><td>(CA − CL)<sub>end</sub> − (CA − CL)<sub>begin</sub></td></tr>
+<tr><td>To creditors</td><td>CF(B) = Interest − Net new borrowing (new debt − debt repaid)</td></tr>
+<tr><td>To stockholders</td><td>CF(S) = Dividends − Net new equity (issued − repurchased)</td></tr>
+<tr><td>Missing one piece?</td><td>Solve the identity: CF(S) = CF(A) − CF(B), or CF(B) = CF(A) − CF(S)</td></tr></table>
+<p class="t">Negative CF(A) is normal for a growing firm: it's raising more than it pays out.</p></div>
+</section>
+
+<section><h2>3 · Ratios, EFN and growth</h2>
+<div class="c"><h3>Ratios</h3>
+<table><tr><th>Group</th><th>Formulas</th></tr>
+<tr><td>Liquidity</td><td>Current = CA/CL · Quick = (CA − Inventory)/CL · Cash = Cash/CL</td></tr>
+<tr><td>Leverage</td><td>Total debt = (TA − TE)/TA · D/E = TD/TE · Equity multiplier = TA/TE = 1 + D/E · TIE = EBIT/Interest · Cash coverage = (EBIT + Dep)/Interest</td></tr>
+<tr><td>Turnover</td><td>Inventory turnover = COGS/Inventory · Days' sales in inventory = 365/turnover · Receivables turnover = Sales/AR · Total asset turnover = Sales/TA</td></tr>
+<tr><td>Profitability</td><td>Profit margin = NI/Sales · ROA = NI/TA · ROE = NI/TE</td></tr>
+<tr><td>Market</td><td>P/E = Price/EPS · Market-to-book = Price/Book value per share · EV/EBITDA</td></tr></table>
+<p class="eq">DuPont: ROE = Profit margin × Total asset turnover × Equity multiplier</p>
+<p>They can give two pieces and ask for the third, e.g. ROE and PM and TAT → EM = ROE/(PM × TAT) → D/E = EM − 1.</p></div>
+<div class="c"><h3>EFN (percentage of sales)</h3>
+<p class="eq">EFN = (A/S)·ΔS − (Spontaneous L/S)·ΔS − PM × S<sub>new</sub> × (1 − d)</p>
+<table><tr><th>Variant</th><th>What changes</th></tr>
+<tr><td>Assets at full capacity</td><td>Assets grow with sales</td></tr>
+<tr><td>Spare capacity</td><td>Full-capacity sales = Current sales/Capacity utilization; fixed assets grow only beyond that. Needed FA = (FA/Full-capacity sales) × New sales</td></tr>
+<tr><td>Dividend payout d</td><td>Retention b = 1 − d</td></tr></table>
+<p class="eq">Internal growth = ROA·b/(1 − ROA·b) &nbsp;·&nbsp; Sustainable growth = ROE·b/(1 − ROE·b)</p>
+<p class="t">Trap: only spontaneous liabilities (accounts payable) grow with sales. Notes payable, long-term debt and common stock do NOT.</p></div>
+</section>
+
+<section><h2>4 · Investment rules</h2>
+<div class="c"><table><tr><th>Rule</th><th>Formula</th><th>Decision</th></tr>
+<tr><td><b>NPV</b></td><td>−C<sub>0</sub> + Σ CF<sub>t</sub>/(1 + r)<sup>t</sup></td><td>Accept if &gt; 0. <b>Always the right rule</b></td></tr>
+<tr><td><b>IRR</b></td><td>Rate where NPV = 0</td><td>Accept if IRR &gt; required return</td></tr>
+<tr><td><b>Payback</b></td><td>Years until cumulative CF = 0. Equal CFs: cost/annual CF. Otherwise: full years + remaining/next year's CF</td><td>Accept if ≤ cutoff. Never pays back if it exceeds the project's life</td></tr>
+<tr><td>Discounted payback</td><td>Same, with discounted CFs</td><td>≤ cutoff</td></tr>
+<tr><td><b>PI</b></td><td>PV of future CFs/C<sub>0</sub> = 1 + NPV/C<sub>0</sub></td><td>Accept if &gt; 1</td></tr>
+<tr><td>Incremental IRR</td><td>IRR of (Big project − Small project)</td><td>If &gt; r, choose the bigger one</td></tr>
+<tr><td>Crossover rate</td><td>Same as incremental IRR: rate where both NPVs are equal</td><td>Below it one project wins; above it, the other</td></tr>
+<tr><td>AAR</td><td>Average NI/Average book value</td><td>Weak rule (accounting, ignores time value)</td></tr></table>
+<p class="t">Mutually exclusive projects: choose by <b>NPV</b>, not IRR (scale and timing problems). IRR also fails with non-conventional CFs (several sign changes → several IRRs).</p></div>
+</section>
+
+<section><h2>5 · Project cash flows</h2>
+<div class="c"><table><tr><th>Year</th><th>Cash flow</th></tr>
+<tr><td>0</td><td>−Investment − Initial NWC (− after-tax opportunity costs)</td></tr>
+<tr><td>1 … n</td><td>OCF = (Sales − Costs)(1 − t) + t × Dep &nbsp; (− ΔNWC if NWC changes every year)</td></tr>
+<tr><td>Last year</td><td>OCF + NWC recovered + After-tax salvage</td></tr></table>
+<p class="eq">After-tax salvage = S − t(S − BV) &nbsp;·&nbsp; BV = Cost − Accumulated depreciation &nbsp;·&nbsp; Straight-line Dep = (Cost − 0)/life</p>
+<table><tr><th>They ask</th><th>Use</th></tr>
+<tr><td>Fully depreciated asset sold</td><td>BV = 0 → after-tax salvage = S(1 − t)</td></tr>
+<tr><td><b>EAC</b> (machines with different lives)</td><td>EAC = NPV/[annuity factor(r, n)] → choose the lower cost (less negative)</td></tr>
+<tr><td>Cost-cutting project</td><td>Savings act as "Sales − Costs": OCF = Savings(1 − t) + t × Dep</td></tr>
+<tr><td>Bid price</td><td>Find the OCF that makes NPV = 0, then solve for price from OCF = [(P − v)Q − FC](1 − t) + t × Dep</td></tr>
+<tr><td>Sunk costs, financing costs</td><td>Ignore. Opportunity costs and side effects (erosion): include</td></tr>
+<tr><td>Inflation</td><td>Nominal CFs with nominal rate, or real with real. (1 + nominal) = (1 + real)(1 + inflation)</td></tr></table></div>
+</section>
+
+<section><h2>6 · Break-even, sensitivity and real options</h2>
+<div class="c"><table><tr><th>Break-even</th><th>Q =</th><th>Meaning</th></tr>
+<tr><td>Accounting</td><td>(FC + D)/(P − v)</td><td>NI = 0</td></tr>
+<tr><td>Cash</td><td>FC/(P − v)</td><td>OCF = 0</td></tr>
+<tr><td><b>Financial</b></td><td>[EAC + FC(1 − t) − t × D]/[(P − v)(1 − t)], with EAC = Investment/annuity factor</td><td>NPV = 0</td></tr></table>
+<p class="eq">OCF = [(P − v)Q − FC](1 − t) + t × D &nbsp;·&nbsp; DOL = 1 + FC/OCF (no taxes) = %ΔOCF/%ΔQ</p>
+<table><tr><th>They ask</th><th>How</th></tr>
+<tr><td>Scenario analysis (best/worst ±x%)</td><td>Best: P↑ Q↑ v↓ FC↓. Worst: the opposite. Recompute OCF and NPV for each</td></tr>
+<tr><td>Sensitivity to Q</td><td>Change only Q, recompute NPV. ΔNPV/ΔQ = sensitivity</td></tr>
+<tr><td>Decision tree</td><td>NPV = −C<sub>0</sub> + [p × V<sub>success</sub> + (1 − p) × V<sub>failure</sub>]/(1 + r). Work from the end backward; at each choice take the best branch</td></tr>
+<tr><td>Pay for info (focus group, consultant)</td><td>NPV = new p × payoff − cost. Pick the highest</td></tr>
+<tr><td>Option to abandon</td><td>In failure use max(keep value, abandonment value)</td></tr>
+<tr><td>Option to expand</td><td>In success use the expanded value</td></tr>
+<tr><td>Value of an option</td><td>NPV with the option − NPV without it (never negative)</td></tr></table></div>
+</section>
+
+<section><h2>7 · Returns, risk and portfolios</h2>
+<div class="c"><table><tr><th>They ask</th><th>Formula</th></tr>
+<tr><td>Total return</td><td>(D<sub>1</sub> + P<sub>1</sub> − P<sub>0</sub>)/P<sub>0</sub> = dividend yield + capital gains yield</td></tr>
+<tr><td>Average (historical)</td><td>Σ R/T</td></tr>
+<tr><td>Variance (historical data)</td><td>Σ (R − R̄)²/(T − 1)</td></tr>
+<tr><td>Expected return (states)</td><td>E(R) = Σ p × R</td></tr>
+<tr><td>Variance (states)</td><td>σ² = Σ p × (R − E(R))² &nbsp; · &nbsp; SD = √σ²</td></tr>
+<tr><td>Risk premium</td><td>E(R) − R<sub>F</sub></td></tr>
+<tr><td>Real return</td><td>Approx: R − h · Exact: (1 + R)/(1 + h) − 1</td></tr>
+<tr><td>Portfolio E(R)</td><td>Σ w × E(R); weights = $ in asset/total $</td></tr>
+<tr><td>Portfolio variance (states)</td><td>First the portfolio return in each state, then Σ p(R<sub>P</sub> − E(R<sub>P</sub>))²</td></tr>
+<tr><td>Portfolio variance (2 assets)</td><td>w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2w<sub>A</sub>w<sub>B</sub>Cov<sub>AB</sub></td></tr>
+<tr><td>Covariance</td><td>Σ p(R<sub>A</sub> − E<sub>A</sub>)(R<sub>B</sub> − E<sub>B</sub>) = ρσ<sub>A</sub>σ<sub>B</sub></td></tr>
+<tr><td>Correlation</td><td>ρ = Cov/(σ<sub>A</sub>σ<sub>B</sub>), between −1 and 1</td></tr>
+<tr><td>Weight for a target return</td><td>w × E<sub>A</sub> + (1 − w) × E<sub>B</sub> = target → solve for w</td></tr></table>
+<p class="t">Trap: portfolio SD is NOT the weighted average of SDs (unless ρ = 1). Diversification removes unsystematic risk only.</p></div>
+</section>
+
+<section><h2>8 · CAPM and beta</h2>
+<div class="c"><p class="eq">E(R) = R<sub>F</sub> + β × [E(R<sub>M</sub>) − R<sub>F</sub>]</p>
+<table><tr><th>They give → they ask</th><th>Use</th></tr>
+<tr><td>R<sub>F</sub>, β, R<sub>M</sub> → expected return</td><td>Direct</td></tr>
+<tr><td>R<sub>F</sub>, β and the <b>market risk premium</b></td><td>E(R) = R<sub>F</sub> + β × MRP (don't subtract R<sub>F</sub> again)</td></tr>
+<tr><td>E(R), R<sub>F</sub>, R<sub>M</sub> → beta</td><td>β = (E(R) − R<sub>F</sub>)/(R<sub>M</sub> − R<sub>F</sub>)</td></tr>
+<tr><td>E(R), β, R<sub>M</sub> → risk-free rate</td><td>R<sub>F</sub> = (E(R) − β R<sub>M</sub>)/(1 − β)</td></tr>
+<tr><td>E(R), β, R<sub>F</sub> → market return</td><td>R<sub>M</sub> = R<sub>F</sub> + (E(R) − R<sub>F</sub>)/β</td></tr>
+<tr><td>Portfolio beta</td><td>β<sub>P</sub> = Σ w × β (risk-free asset has β = 0)</td></tr>
+<tr><td>Beta from data</td><td>β = Cov(R<sub>i</sub>, R<sub>M</sub>)/σ<sub>M</sub>² = ρ σ<sub>i</sub>/σ<sub>M</sub></td></tr>
+<tr><td>Over- or undervalued?</td><td>Expected return &gt; CAPM required → above the SML → <b>undervalued</b> (buy)</td></tr>
+<tr><td>Reward-to-risk</td><td>(E(R) − R<sub>F</sub>)/β, the same for every asset on the SML</td></tr>
+<tr><td>Accept a project?</td><td>IRR &gt; CAPM rate with <b>the project's own beta</b></td></tr></table></div>
+</section>
+
+<section><h2>9 · Cost of capital and WACC</h2>
+<div class="c"><p class="eq">WACC = (E/V) × R<sub>E</sub> + (P/V) × R<sub>P</sub> + (D/V) × R<sub>D</sub> × (1 − t)</p>
+<table><tr><th>Piece / question</th><th>Use</th></tr>
+<tr><td>Cost of equity</td><td>CAPM, or DDM: R<sub>E</sub> = D<sub>1</sub>/P<sub>0</sub> + g (D<sub>1</sub> = D<sub>0</sub>(1 + g))</td></tr>
+<tr><td>Cost of debt</td><td>YTM of the bonds (not the coupon rate). After tax: YTM(1 − t)</td></tr>
+<tr><td>Cost of preferred</td><td>R<sub>P</sub> = Dividend/Price</td></tr>
+<tr><td>Weights from market values</td><td>E = price × shares; D = bond price × number of bonds (or % of par × face value). V = E + D</td></tr>
+<tr><td><b>Weights from D/E</b></td><td>D/V = (D/E)/(1 + D/E) · E/V = 1/(1 + D/E)</td></tr>
+<tr><td>Weights from D/V</td><td>D/E = (D/V)/(1 − D/V)</td></tr>
+<tr><td><b>D/E from the WACC</b></td><td>Let w = D/V: WACC = (1 − w)R<sub>E</sub> + w R<sub>D</sub>(1 − t) → w = (R<sub>E</sub> − WACC)/(R<sub>E</sub> − R<sub>D</sub>(1 − t)) → D/E = w/(1 − w)</td></tr>
+<tr><td>R<sub>E</sub> from the WACC</td><td>R<sub>E</sub> = [WACC − (D/V)R<sub>D</sub>(1 − t)]/(E/V)</td></tr>
+<tr><td>Flotation costs</td><td>f<sub>A</sub> = (E/V)f<sub>E</sub> + (D/V)f<sub>D</sub> · Amount to raise = Needed/(1 − f<sub>A</sub>)</td></tr></table>
+<p class="t">Trap: use MARKET values, not book. "Target" D/E means use it for the weights. One firm-wide WACC wrongly accepts risky projects and rejects safe ones.</p></div>
+</section>
+
+<section><h2>10 · Capital structure (M&amp;M)</h2>
+<div class="c"><table><tr><th></th><th>No taxes</th><th>With corporate taxes</th></tr>
+<tr><td>Prop. I</td><td>V<sub>L</sub> = V<sub>U</sub></td><td>V<sub>L</sub> = V<sub>U</sub> + t × B</td></tr>
+<tr><td>Prop. II</td><td>R<sub>S</sub> = R<sub>0</sub> + (B/S)(R<sub>0</sub> − R<sub>B</sub>)</td><td>R<sub>S</sub> = R<sub>0</sub> + (B/S)(1 − t)(R<sub>0</sub> − R<sub>B</sub>)</td></tr>
+<tr><td>WACC</td><td>= R<sub>0</sub> (constant)</td><td>= R<sub>0</sub>(1 − t × B/V), falls with debt</td></tr></table>
+<table><tr><th>They ask</th><th>Use</th></tr>
+<tr><td>Value of the unlevered firm</td><td>V<sub>U</sub> = EBIT(1 − t)/R<sub>0</sub></td></tr>
+<tr><td>Value of the levered firm</td><td>V<sub>L</sub> = V<sub>U</sub> + tB (the interest rate is a distractor here)</td></tr>
+<tr><td>Value of equity</td><td>S = V<sub>L</sub> − B, or S = (EBIT − R<sub>B</sub>B)(1 − t)/R<sub>S</sub></td></tr>
+<tr><td><b>R<sub>0</sub> from R<sub>S</sub></b></td><td>Solve Prop. II: R<sub>0</sub> = [R<sub>S</sub> + (B/S)(1 − t)R<sub>B</sub>]/[1 + (B/S)(1 − t)]</td></tr>
+<tr><td><b>R<sub>0</sub> from the WACC</b></td><td>Get R<sub>S</sub> from the WACC first (section 9), then R<sub>0</sub>. Or R<sub>0</sub> = WACC/(1 − t × B/V)</td></tr>
+<tr><td>New R<sub>S</sub> at another D/E</td><td>Keep R<sub>0</sub>, plug the new B/S into Prop. II</td></tr>
+<tr><td>New WACC at another D/E</td><td>R<sub>0</sub>(1 − t × B/V) with the new B/V</td></tr>
+<tr><td>Break-even EBIT (EPS indifference)</td><td>EBIT/N<sub>all-equity</sub> = (EBIT − Interest)/N<sub>levered</sub> → solve for EBIT (taxes cancel)</td></tr>
+<tr><td>Homemade leverage</td><td>Investor borrows/lends personally to copy the firm's leverage → leverage can't add value without taxes</td></tr></table>
+<p class="t">Trap: R<sub>0</sub> never changes when debt changes. It depends only on business risk.</p></div>
+<div class="c"><h3>Levered beta (Hamada)</h3>
+<p class="eq">β<sub>L</sub> = β<sub>U</sub>[1 + (1 − t)(B/S)] &nbsp;·&nbsp; β<sub>U</sub> = β<sub>L</sub>/[1 + (1 − t)(B/S)]</p>
+<p>Comparable firm: unlever the comparable's beta with ITS B/S, relever with YOUR B/S, then CAPM → R<sub>S</sub> → WACC.</p></div>
+<div class="c"><h3>Debt-financed repurchase (Chipotle style)</h3>
+<table><tr><th>Step</th><th>Formula</th></tr>
+<tr><td>Before</td><td>Price = V<sub>U</sub>/shares</td></tr>
+<tr><td>Announcement</td><td>V<sub>L</sub> = V<sub>U</sub> + tB → new price = V<sub>L</sub>/old shares (price rises)</td></tr>
+<tr><td>Repurchase</td><td>Shares bought = B/new price · Equity = V<sub>L</sub> − B · Price stays the same</td></tr>
+<tr><td>Distress costs</td><td>V<sub>L</sub> = V<sub>U</sub> + tB − PV(distress costs)</td></tr></table></div>
+</section>
+
+<section><h2>11 · Valuation</h2>
+<div class="c"><table><tr><th>They ask</th><th>Use</th></tr>
+<tr><td>Price from P/E</td><td>Price = benchmark P/E × EPS</td></tr>
+<tr><td>Target price in one year</td><td>P/E × EPS × (1 + g)</td></tr>
+<tr><td>Implied return (no dividends)</td><td>P<sub>1</sub>/P<sub>0</sub> − 1 (= g if P/E stays the same)</td></tr>
+<tr><td>Enterprise value</td><td>EV = Equity + Debt − Cash = multiple × EBITDA</td></tr>
+<tr><td>EBITDA</td><td>Sales − Costs (before D&amp;A), or EBIT + D&amp;A</td></tr>
+<tr><td>Price from EV/EBITDA</td><td>(EV − Debt + Cash)/shares</td></tr>
+<tr><td>Cash flow from assets (FCF)</td><td>CFA = EBIT(1 − t) + Dep − CapEx − ΔNWC. If all are % of EBIT: CFA = EBIT × (1 − t + dep% − capex% − nwc%)</td></tr>
+<tr><td>Terminal value (growth)</td><td>TV<sub>T</sub> = CFA<sub>T</sub>(1 + g)/(WACC − g)</td></tr>
+<tr><td>Terminal value (multiple)</td><td>TV<sub>T</sub> = multiple × EBITDA<sub>T</sub> (EBITDA<sub>T</sub> = EBIT<sub>T</sub> + Dep<sub>T</sub>)</td></tr>
+<tr><td>Firm value</td><td>V = Σ CFA<sub>t</sub>/(1 + WACC)<sup>t</sup> + TV<sub>T</sub>/(1 + WACC)<sup>T</sup></td></tr>
+<tr><td>Max price per share (acquisition)</td><td>(V − target's debt)/target's shares. Discount at the WACC that matches the target's risk</td></tr></table>
+<p class="t">Traps: EBIT "grows for 5 years" usually means EBIT<sub>1</sub> is given and grows from year 2 to 5. TV is at year T, so discount it T years, not T + 1. Subtract the debt; add excess cash.</p></div>
+</section>
+
+<section><h2>12 · Dividends and repurchases</h2>
+<div class="c"><table><tr><th>They ask</th><th>Use</th></tr>
+<tr><td>Price today (cum dividend)</td><td>Equity value/shares</td></tr>
+<tr><td>Ex-dividend price</td><td>P<sub>ex</sub> = P − D (no taxes)</td></tr>
+<tr><td>Balance sheet after a dividend</td><td>Cash − total dividend; Equity − total dividend; shares unchanged</td></tr>
+<tr><td>Repurchase</td><td>Shares bought = Amount/P · Price unchanged · Cash and Equity fall by the amount</td></tr>
+<tr><td>Shareholder wealth per share</td><td>Dividend: P<sub>ex</sub> + D · Repurchase: P. Equal without taxes</td></tr>
+<tr><td>EPS and P/E after</td><td>Dividend: EPS same, P/E = P<sub>ex</sub>/EPS · Repurchase: EPS = NI/(fewer shares), P/E = P/new EPS</td></tr>
+<tr><td>Homemade dividend</td><td>Shares to sell = cash wanted/ex-dividend price</td></tr>
+<tr><td>Undo a dividend</td><td>Reinvest the dividend in more shares</td></tr>
+<tr><td>Stock split a-for-b</td><td>New price = P × b/a · New shares = N × a/b</td></tr>
+<tr><td>Stock dividend x%</td><td>New price = P/(1 + x) · New shares = N(1 + x)</td></tr></table>
+<p class="t">Dates: declaration → ex-dividend (price drops about D; buy on or after it and you DON'T get the dividend) → record → payment.</p></div>
+</section>
+
+<section><h2>13 · Raising capital</h2>
+<div class="c"><table><tr><th>They ask</th><th>Use</th></tr>
+<tr><td>New shares in a rights offer</td><td>Funds to raise/subscription price</td></tr>
+<tr><td>Rights per new share</td><td>N = old shares/new shares</td></tr>
+<tr><td>Ex-rights price</td><td>P<sub>X</sub> = (N × P<sub>rights-on</sub> + S)/(N + 1)</td></tr>
+<tr><td>Value of one right</td><td>P<sub>rights-on</sub> − P<sub>X</sub> = (P<sub>X</sub> − S)/N</td></tr>
+<tr><td>Underwriter's spread</td><td>Offer price − price paid to the firm</td></tr>
+<tr><td>Underpricing cost</td><td>(First-day close − offer price) × shares</td></tr>
+<tr><td>Who bears the risk?</td><td>Firm commitment: bank · Best efforts: company · Dutch auction: everyone pays the clearing price</td></tr></table></div>
+</section>
+
+<section><h2>14 · Checklist before you write an answer</h2>
+<div class="c"><ul>
+<li>Percent or decimal? Keep decimals in formulas (0.12), answer in % if asked.</li>
+<li>Year-1 cash flow given, or the one just paid? D<sub>1</sub> = D<sub>0</sub>(1 + g).</li>
+<li>Market risk premium given, or market return? Don't subtract R<sub>F</sub> twice.</li>
+<li>D/E or D/V? Convert before WACC.</li>
+<li>Pretax or after-tax cost of debt? WACC uses R<sub>D</sub>(1 − t).</li>
+<li>Taxes on salvage? S − t(S − BV).</li>
+<li>NWC: out in year 0, back in the last year.</li>
+<li>Firm value → subtract debt (add excess cash) → divide by shares.</li>
+<li>Always finish with a decision: "NPV &gt; 0 → accept", "price &gt; market → buy".</li>
+</ul></div>
+</section>
+</body></html>
